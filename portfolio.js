@@ -94,7 +94,7 @@ const visibleObserver=new IntersectionObserver(entries=>{
 for(const card of document.querySelectorAll('#shorts [data-project],#featured [data-project]')){
  const clip=card.querySelector('video');
  if(!clip)continue;
- clip.poster=card.closest('#shorts') && card.dataset.project==='ad-3b' ? 'https://res.cloudinary.com/rolvqf5u/video/upload/so_5,w_640,q_auto/v1798225713/peptavo-original.jpg' : 'posters/'+card.dataset.project+'.jpg';
+ clip.poster=card.closest('#shorts') && card.dataset.project==='ad-3b' ? 'posters/peptavo-12-module.png' : 'posters/'+card.dataset.project+'.jpg';
  const still=new Image();
  still.className='still';still.alt='';still.loading='eager';still.src=clip.poster;
  card.prepend(still);
