@@ -1,0 +1,20 @@
+window.portfolioCloud = {
+  "reel-previews/saas-featured-original.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221383/chinmay-portfolio/saas-featured-original.mp4",
+  "reel-previews/featured-02-latest.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221401/chinmay-portfolio/featured-02-latest.mp4",
+  "reel-previews/bagul-edit.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221390/chinmay-portfolio/bagul-edit.mp4",
+  "assets/kaam-25-visualizer.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221407/chinmay-portfolio/kaam-25-visualizer.mp4",
+  "reel-previews/sensibly-original.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221373/chinmay-portfolio/sensibly-original.mp4",
+  "reel-previews/fraxxo-original.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221389/chinmay-portfolio/fraxxo-original.mp4",
+  "reel-previews/auction-original.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221394/chinmay-portfolio/auction-original.mp4",
+  "reel-previews/villa-original.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221401/chinmay-portfolio/villa-original.mp4",
+  "reel-previews/peptavo-original.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221403/chinmay-portfolio/peptavo-original.mp4",
+  "assets/social-ad.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221409/chinmay-portfolio/social-ad.mp4",
+  "reel-previews/soft-drink-motion-small.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221414/chinmay-portfolio/soft-drink-motion-small.mp4",
+  "reel-previews/almost-human-small.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221419/chinmay-portfolio/almost-human-small.mp4",
+  "reel-previews/tu-hi-meri-shab-hai-small.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221424/chinmay-portfolio/tu-hi-meri-shab-hai-small.mp4",
+  "reel-previews/ido-original.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221430/chinmay-portfolio/ido-original.mp4",
+  "reel-previews/sergio-testimonial.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221436/chinmay-portfolio/sergio-testimonial.mp4",
+  "reel-previews/atharvamusic-testimonial-updated.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221442/chinmay-portfolio/atharvamusic-testimonial-updated.mp4",
+  "reel-previews/tanmay-luthia-testimonial.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221430/chinmay-portfolio/tanmay-luthia-testimonial.mp4",
+  "reel-previews/ajit-mahato-testimonial-full.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221436/chinmay-portfolio/ajit-mahato-testimonial-full.mp4"
+};

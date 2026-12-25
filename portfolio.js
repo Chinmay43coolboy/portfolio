@@ -66,6 +66,12 @@ function loadPreview(video){
  }
 }
 
+for(const event of ['playing','pause','ended','error','emptied']){
+ document.addEventListener(event,e=>{
+  if(e.target instanceof HTMLVideoElement && e.target.dataset.preview)
+   e.target.parentElement.classList.toggle('playing',event==='playing'&&!e.target.paused);
+ },true);
+}
 const strip=document.querySelector('#shorts');
 
 
@@ -86,24 +92,14 @@ for(const card of document.querySelectorAll('#shorts [data-project],#featured [d
  const clip=card.querySelector('video');
  if(!clip)continue;
  clip.poster='posters/'+card.dataset.project+'.jpg';
+ const still=new Image();
+ still.className='still';still.alt='';still.loading='eager';still.src=clip.poster;
+ card.prepend(still);
  visibleObserver.observe(card);
  if(card.closest('#featured')){
   card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')previewCard(card)});
   card.addEventListener('pointerleave',()=>clip.pause());
  }
-}
-function playPortfolioVideo(src,poster,title){
- document.querySelectorAll('video').forEach(v=>v.pause());
- openDialog('<video controls playsinline style="display:block;width:100%;max-height:72vh;background:black"></video><p role="status">Loading video…</p><a target="_blank" rel="noopener">Open video directly ↗</a>');
- const player=body.querySelector('video'),status=body.querySelector('p'),link=body.querySelector('a');
- link.href=src;
- player.setAttribute('aria-label',title||'Video');
- if(poster)player.poster=poster;
- player.onplaying=()=>status.hidden=true;
- player.onwaiting=()=>{status.hidden=false;status.textContent='Buffering…'};
- player.onerror=()=>{status.hidden=false;status.textContent='Video unavailable. Try the direct link below.'};
- player.src=src;
- player.play().catch(()=>{if(!player.error){status.hidden=false;status.textContent='Press play to start.'}});
 }
 let hoveredShort;
 let previewTimer;
