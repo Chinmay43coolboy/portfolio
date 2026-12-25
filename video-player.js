@@ -6,8 +6,13 @@
  *    video frame, poster and native controls always paint.
  *  - Poster is set before any network request: the player is visibly correct
  *    from the first frame, even while buffering or if autoplay is blocked.
+ *  - High quality from the first frame: playback is held until ~5s of
+ *    the file is buffered (sharp poster + spinner cover the wait), and
+ *    the video only fades in once actually playing. No low-quality
+ *    startup ramp (the old instant-start progressive playback looked
+ *    soft for the first 5-6 seconds while the buffer filled).
  *  - Strict fallback chain per video:
- *      Cloudinary (capped/q_auto) -> Cloudinary (original) -> light/<file> -> local file
+ *      Cloudinary (capped/q_auto:best) -> Cloudinary (original) -> light/<file> -> local file
  *    Advances on a real playback error or on a genuine stall (no progress
  *    for 10s while trying to play). Never swaps source while the user paused.
  *  - Only one audible video at a time; closing pauses + unloads immediately.
@@ -66,7 +71,7 @@
     return map[src] || map[cleanSrc(src)] || null;
   }
   function cloudTransformed(url, portrait) {
-    return url.replace("/video/upload/", "/video/upload/" + (portrait ? "w_1080" : "w_1920") + ",q_auto/");
+    return url.replace("/video/upload/", "/video/upload/" + (portrait ? "w_1080" : "w_1920") + ",q_auto:best/");
   }
   function cloudPoster(url) {
     return url.replace("/video/upload/", "/video/upload/so_0/").replace(/\.mp4$/i, ".jpg");
@@ -87,6 +92,10 @@
   var lastAdvanceAt = 0;
   var loadStartedAt = 0;
   var returnFocus = null;
+  var gatePending = false;   // holding play() until enough buffer for full quality
+  var gateTimers = [];
+  var canplaySeen = false;
+  var lastAhead = 0;         // seconds buffered ahead at last progress stamp
 
   function stopWatchdog() {
     if (watchdog !== null) { clearInterval(watchdog); watchdog = null; }
@@ -94,6 +103,49 @@
   function stampProgress() {
     lastTime = video.currentTime || 0;
     lastAdvanceAt = Date.now();
+    lastAhead = bufferedAhead();
+  }
+  function bufferedAhead() {
+    try {
+      var b = video.buffered, t = video.currentTime || 0;
+      for (var i = 0; i < b.length; i++) {
+        if (b.start(i) <= t && b.end(i) >= t) return b.end(i) - t;
+      }
+      if (b.length) return Math.max(0, b.end(b.length - 1) - t);
+    } catch (e) {}
+    return 0;
+  }
+  function clearGateTimers() {
+    gateTimers.forEach(clearTimeout);
+    gateTimers = [];
+  }
+  function tryPlay(myToken) {
+    gatePending = false;
+    clearGateTimers();
+    var promise = null;
+    try { promise = video.play(); } catch (e) {}
+    if (promise && promise.catch) {
+      promise.catch(function (err) {
+        if (myToken !== token) return;
+        /* NotAllowedError: autoplay with sound was blocked. The first
+           frame + native controls appear, so the player is still fully
+           visible; stop the watchdog from cycling sources while paused
+           (pressing play re-arms it via the play event).
+           AbortError just means a newer loadSource superseded this. */
+        if (err && err.name === "NotAllowedError") {
+          wantPlay = false;
+          stopWatchdog();
+          stage.classList.add("is-ready");
+        }
+      });
+    }
+  }
+  /* Start playback only once enough is buffered to render at full
+     quality from the first frame (or everything, or via timeouts). */
+  function maybePlay(myToken) {
+    if (myToken !== token || overlay.hidden || !wantPlay || !gatePending) return;
+    if (video.readyState >= 4) { tryPlay(myToken); return; }
+    if (video.readyState >= 3 && bufferedAhead() >= 5) tryPlay(myToken);
   }
   function startWatchdog(myToken) {
     stopWatchdog();
@@ -101,6 +153,9 @@
       if (myToken !== token || overlay.hidden) { stopWatchdog(); return; }
       if (!wantPlay || video.ended || video.seeking) return;
       if ((video.currentTime || 0) > lastTime + 0.05) stampProgress();
+      var aheadNow = bufferedAhead();
+      if (aheadNow > lastAhead + 0.25) { lastAhead = aheadNow; lastAdvanceAt = Date.now(); }
+      maybePlay(myToken);
       /* Before the first frame, measure from load start; afterwards,
          measure from the last point playback actually advanced. */
       var base = video.readyState >= 2 ? lastAdvanceAt : loadStartedAt;
@@ -113,7 +168,9 @@
 
   function showError() {
     stopWatchdog();
-    stage.classList.add("is-ready"); // hide spinner; poster/controls stay visible
+    gatePending = false;
+    clearGateTimers();
+    stage.classList.add("is-settled"); // hide spinner; poster backdrop stays visible
     errorBox.hidden = false;
   }
 
@@ -125,6 +182,7 @@
     openLink.href = url;
     errorBox.hidden = true;
     stage.classList.remove("is-ready");
+    stage.classList.remove("is-settled");
     switching = true;
     try {
       video.removeAttribute("src");
@@ -143,24 +201,17 @@
     }
     stampProgress();
     loadStartedAt = Date.now();
-    var promise = null;
-    try { promise = video.play(); } catch (e) {}
-    if (promise && promise.catch) {
-      promise.catch(function (err) {
-        if (myToken !== token) return;
-        /* NotAllowedError: autoplay with sound was blocked. The first
-           frame + native controls appear on canplay, so the player is
-           still fully visible; stop the watchdog from cycling sources
-           while paused (pressing play re-arms it via the play event).
-           AbortError just means a newer loadSource superseded this. */
-        if (err && err.name === "NotAllowedError") {
-          wantPlay = false;
-          stopWatchdog();
-          if (video.readyState >= 2) stage.classList.add("is-ready");
-        }
-      });
-    }
+    lastAhead = 0;
+    canplaySeen = false;
+    gatePending = true;
+    clearGateTimers();
+    /* Absolute gate timeout: if we have a first frame by 8s, play with
+       whatever is buffered rather than waiting forever on slow links. */
+    gateTimers.push(setTimeout(function () {
+      if (myToken === token && gatePending && video.readyState >= 2) tryPlay(myToken);
+    }, 8000));
     startWatchdog(myToken);
+    maybePlay(myToken);
   }
 
   function buildSources(src) {
@@ -185,6 +236,8 @@
   video.addEventListener("playing", function () {
     if (overlay.hidden) return;
     switching = false;
+    gatePending = false;
+    clearGateTimers();
     stage.classList.add("is-ready");
     errorBox.hidden = true;
     resumeAt = 0;
@@ -193,7 +246,21 @@
   video.addEventListener("canplay", function () {
     if (overlay.hidden) return;
     switching = false;
-    stage.classList.add("is-ready");
+    if (!wantPlay) stage.classList.add("is-ready"); // autoplay blocked: reveal frame + controls
+    if (gatePending && !canplaySeen) {
+      canplaySeen = true;
+      var myToken = token;
+      gateTimers.push(setTimeout(function () {
+        if (myToken === token && gatePending && video.readyState >= 2) tryPlay(myToken);
+      }, 1800));
+    }
+    maybePlay(token);
+  });
+  video.addEventListener("progress", function () {
+    if (overlay.hidden) return;
+    var aheadNow = bufferedAhead();
+    if (aheadNow > lastAhead + 0.25) { lastAhead = aheadNow; lastAdvanceAt = Date.now(); }
+    maybePlay(token);
   });
   video.addEventListener("timeupdate", function () {
     if ((video.currentTime || 0) > lastTime + 0.05) stampProgress();
@@ -204,11 +271,21 @@
     stopWatchdog();
   });
   video.addEventListener("play", function () {
-    if (!overlay.hidden) { wantPlay = true; stampProgress(); startWatchdog(token); }
+    if (!overlay.hidden) {
+      wantPlay = true;
+      /* play() is only called after the quality gate (or by the user), so
+         revealing here is safe and covers browsers that delay 'playing'. */
+      stage.classList.add("is-ready");
+      stampProgress();
+      startWatchdog(token);
+    }
   });
   video.addEventListener("loadedmetadata", function () {
-    if (overlay.hidden || !video.videoWidth || !video.videoHeight) return;
-    setStagePortrait(video.videoHeight > video.videoWidth);
+    if (overlay.hidden) return;
+    if (video.videoWidth && video.videoHeight) {
+      setStagePortrait(video.videoHeight > video.videoWidth);
+    }
+    maybePlay(token);
   });
   video.addEventListener("error", function () {
     /* Errors must advance the chain even while "switching" (a 404 arrives
@@ -241,12 +318,17 @@
     var portrait = guessPortrait(src);
     setStagePortrait(portrait);
     stage.classList.remove("is-ready");
+    stage.classList.remove("is-settled");
     errorBox.hidden = true;
     stage.setAttribute("aria-label", title || "Video player");
     video.setAttribute("aria-label", title || "Video");
 
     var cloud = cloudFor(src) || cloudFor(cleanSrc(src));
-    video.poster = poster || (cloud ? cloudPoster(cloud) : "");
+    var posterUrl = poster || (cloud ? cloudPoster(cloud) : "");
+    video.poster = posterUrl;
+    /* Sharp poster backdrop behind the (still transparent) video, so the
+       wait for a full-quality buffer never shows a soft first frame. */
+    stage.style.backgroundImage = posterUrl ? 'url("' + posterUrl.replace(/"/g, "%22") + '")' : "";
 
     sources = buildSources(src);
     openLink.href = sources[0] || src;
@@ -263,6 +345,8 @@
     if (overlay.hidden) return;
     token++;
     stopWatchdog();
+    gatePending = false;
+    clearGateTimers();
     switching = true;
     try {
       video.pause();
@@ -275,6 +359,8 @@
     wantPlay = true;
     switching = false;
     stage.classList.remove("is-ready");
+    stage.classList.remove("is-settled");
+    stage.style.backgroundImage = "";
     errorBox.hidden = true;
     overlay.hidden = true;
     document.documentElement.classList.remove("vp-locked");
