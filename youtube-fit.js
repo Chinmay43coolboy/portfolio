@@ -20,7 +20,7 @@
     if (frame.getAttribute("height") !== String(height)) frame.setAttribute("height", height);
     if (frame.dataset.youtubeSrc && !frame.getAttribute("src")) {
       frame.setAttribute("src", frame.dataset.youtubeSrc);
-      if (host.closest("#tseries") && window.YT && window.YT.Player && typeof window.inspectYouTube === "function") {
+      if (window.YT && window.YT.Player && typeof window.inspectYouTube === "function") {
         window.inspectYouTube();
       }
     }
