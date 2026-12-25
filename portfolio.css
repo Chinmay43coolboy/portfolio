@@ -1055,3 +1055,24 @@ dialog:has(.bts-expanded)::backdrop{background:#000c;backdrop-filter:blur(8px);a
     padding-inline:4vw;
   }
 }
+
+/* Give YouTube a stable-sized viewport and fit it inside its 16:9 frame.
+   The video and native controls scale together on narrow phones. */
+#showreelCanvas,#tseries .release-player{
+  position:relative;
+  overflow:hidden;
+  padding:0;
+  background:#000;
+}
+#showreelCanvas > iframe,#tseries .release-player > iframe{
+  position:absolute;
+  inset:0 auto auto 0;
+  display:block;
+  width:var(--yt-width,100%);
+  height:var(--yt-height,100%);
+  max-width:none;
+  max-height:none;
+  border:0;
+  transform-origin:top left;
+  transform:scale(var(--yt-scale-x,1),var(--yt-scale-y,1));
+}
