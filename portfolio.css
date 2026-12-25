@@ -893,6 +893,32 @@ dialog:has(.bts-expanded)::backdrop{background:#000c;backdrop-filter:blur(8px);a
   }
 }
 
+@media (max-width: 360px) {
+  .organic-result-caption {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .organic-result-caption h3 {
+    font-size: 1rem;
+  }
+
+  .organic-result-caption .organic-result-metrics p {
+    font-size: .65rem;
+    gap: 4px;
+  }
+
+  .organic-result-caption .organic-result-metrics span {
+    font-size: 18px;
+  }
+
+  .organic-result-caption .organic-watch-reel {
+    font-size: .65rem;
+    padding-inline: 5px;
+    white-space: normal;
+  }
+}
+
 .portfolio-services {
   margin-bottom: clamp(64px, 9vw, 120px);
 }
