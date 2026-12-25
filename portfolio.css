@@ -1036,3 +1036,22 @@ dialog:has(.bts-expanded)::backdrop{background:#000c;backdrop-filter:blur(8px);a
   #categoryPage.real-estate-page .category-videos>.card:nth-child(5){grid-area:maps}
   #categoryPage.real-estate-page .category-videos .estate-vertical{max-width:none}
 }
+
+/* Real Estate: keep the page heading and gallery flush with the left gutter. */
+#categoryPage.real-estate-page{text-align:left}
+#categoryPage.real-estate-page > .category-back{justify-content:flex-start}
+#categoryPage.real-estate-page > h1 .estate-title-real{
+  font-family:inherit;
+  font-style:normal;
+  font-weight:inherit;
+  letter-spacing:inherit;
+  color:#efd52b;
+}
+#categoryPage.real-estate-page .category-videos{justify-content:start}
+@media(min-width:1000px){
+  body.category-route:has(#categoryPage.real-estate-page) > .wrap{
+    width:100%;
+    max-width:none;
+    padding-inline:4vw;
+  }
+}
