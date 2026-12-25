@@ -9,7 +9,8 @@
  function update(){
    frame=0;
    const bounds=gallery.getBoundingClientRect();
-   if(!mobile.matches||document.hidden||document.querySelector('dialog[open]')||bounds.bottom<80||bounds.top>innerHeight-80||document.body.classList.contains('category-route')){
+   const vpPlayer=document.getElementById('videoPlayer');
+   if(!mobile.matches||document.hidden||document.querySelector('dialog[open]')||(vpPlayer&&!vpPlayer.hidden)||bounds.bottom<80||bounds.top>innerHeight-80||document.body.classList.contains('category-route')){
      pauseCurrent();return;
    }
    const centre=bounds.left+bounds.width/2;
@@ -39,6 +40,7 @@
  mobile.addEventListener('change',schedule);
  new IntersectionObserver(schedule,{threshold:[0,.25,.5,.75,1]}).observe(gallery);
  new MutationObserver(schedule).observe(document.querySelector('#modal'),{attributes:true,attributeFilter:['open']});
+ const vpEl=document.getElementById('videoPlayer'); if(vpEl)new MutationObserver(schedule).observe(vpEl,{attributes:true,attributeFilter:['hidden']});
  gallery.addEventListener('pointerup',schedule);
  schedule();
 }

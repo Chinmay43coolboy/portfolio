@@ -99,25 +99,9 @@ for(const card of document.querySelectorAll('#shorts [data-project],#featured [d
  still.className='still';still.alt='';still.loading='eager';still.src=clip.poster;
  card.prepend(still);
  if(!card.closest('#featured'))visibleObserver.observe(card);
- if(card.closest('#featured')){
-  clip.muted=true;
-  clip.preload='auto';
-  loadPreview(clip);
- }
+ /* Featured simultaneous previews are owned by video-player.js. */
 }
-const featuredGroup=document.querySelector('#featured');
-function syncFeatured(){
- const bounds=featuredGroup.getBoundingClientRect();
- const run=!modal.open&&!document.hidden&&bounds.top<innerHeight&&bounds.bottom>0;
- featuredGroup.querySelectorAll('video[data-preview]').forEach(v=>{
-  if(run){loadPreview(v);v.muted=true;v.play().catch(()=>{})}
-  else v.pause();
- });
-}
-new IntersectionObserver(syncFeatured).observe(featuredGroup);
-document.addEventListener('visibilitychange',syncFeatured);
-modal.addEventListener('close',syncFeatured);
-syncFeatured();
+/* Featured autoplay + the custom video player live in video-player.js. */
 let hoveredShort;
 let previewTimer;
 function stopShortPreview() {

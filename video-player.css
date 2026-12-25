@@ -1,0 +1,70 @@
+/* Video player overlay + preview stills.
+   Deliberately plain CSS: no :has(), no dialog top-layer, no dvh-only values.
+   The stage is sized from the viewport with vh, then enhanced with dvh. */
+
+/* ---- player overlay ---- */
+.vp-overlay[hidden]{display:none!important}
+.vp-overlay{
+  position:fixed;inset:0;z-index:9999;
+  display:grid;place-items:center;
+  padding:20px;background:rgba(0,0,0,.88);
+}
+html.vp-locked{overflow:hidden}
+.vp-stage{
+  position:relative;overflow:hidden;background:#000;border-radius:12px;
+  box-shadow:0 18px 80px rgba(0,0,0,.7);
+  width:min(94vw,1400px,calc((100vh - 40px) * 16 / 9));
+  aspect-ratio:16/9;
+}
+.vp-stage.portrait{
+  width:min(94vw,calc((100vh - 40px) * 9 / 16));
+  aspect-ratio:9/16;
+}
+@supports (height:100dvh){
+  .vp-stage{width:min(94vw,1400px,calc((100dvh - 40px) * 16 / 9))}
+  .vp-stage.portrait{width:min(94vw,calc((100dvh - 40px) * 9 / 16))}
+}
+.vp-video{
+  position:absolute;inset:0;z-index:1;
+  display:block;width:100%;height:100%;
+  object-fit:contain;background:#000;
+}
+.vp-spinner{
+  position:absolute;z-index:3;left:50%;top:50%;width:46px;height:46px;
+  margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;
+  border:3px solid rgba(255,255,255,.25);border-top-color:#efd52b;
+  animation:vp-spin .8s linear infinite;
+}
+.vp-stage.is-ready .vp-spinner{display:none}
+@keyframes vp-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.vp-spinner{animation:none}}
+.vp-error{
+  position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(86%,420px);padding:20px;border-radius:10px;text-align:center;
+  background:rgba(10,10,10,.88);color:#f2f1ed;border:1px solid #ffffff2e;
+}
+.vp-error[hidden]{display:none!important}
+.vp-error p{margin:0 0 14px;color:#f2f1ed}
+.vp-error button{
+  background:#efd52b;color:#111;padding:9px 18px;border:0;border-radius:8px;
+  margin:4px;cursor:pointer;font-weight:700;
+}
+.vp-error a{color:#efd52b;margin:4px;display:inline-block}
+.vp-close{
+  position:absolute;z-index:6;top:10px;right:10px;
+  width:42px;height:42px;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.55);
+  color:#fff;font-size:24px;line-height:1;
+}
+.vp-close:hover{background:rgba(0,0,0,.8)}
+
+/* ---- preview stills (poster frame under muted previews) ---- */
+#shorts .short-cover>.still,
+#featured .local-project>.still,
+#categoryPage .local-project>.still{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  object-fit:cover;z-index:2;pointer-events:none;opacity:1;filter:none;
+}
+#shorts .short-cover.playing>.still,
+#featured .local-project.playing>.still,
+#categoryPage .local-project.playing>.still{visibility:hidden}

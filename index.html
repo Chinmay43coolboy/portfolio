@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chinmay — Editing in every dimension</title><meta name="description" content="An interactive prototype of a video editing and motion design portfolio.">
 <link rel="stylesheet" href="portfolio.css?v=service-benefits">
-<style>.testimonial-photo{cursor:pointer}#modalContent a{color:#efd52b}#modalContent video{min-height:180px}</style><link rel="stylesheet" href="cinema.css?v=screen8"></head>
+<style>.testimonial-photo{cursor:pointer}#modalContent a{color:#efd52b}#modalContent video{min-height:180px}</style><link rel="stylesheet" href="video-player.css?v=p1"><link rel="preconnect" href="https://res.cloudinary.com"><link rel="preconnect" href="https://www.youtube.com"></head>
 <body>
 <div class="proto">INTERACTIVE PROTOTYPE · Illustrative artwork stands in for your videos. Showreel and Marathon film are linked.</div><div class="wrap">
 <nav>
@@ -242,18 +242,25 @@
 <dialog id="modal">
 <button class="close" aria-label="Close preview">×</button><div id="modalContent"></div>
 </dialog>
+<div class="vp-overlay" id="videoPlayer" hidden>
+<div class="vp-stage landscape" role="dialog" aria-modal="true" aria-label="Video player">
+<video class="vp-video" controls playsinline preload="auto"></video>
+<div class="vp-spinner" aria-hidden="true"></div>
+<div class="vp-error" hidden><p>Playback failed.</p><button type="button" class="vp-retry">Retry</button><a class="vp-open" target="_blank" rel="noopener">Open video directly</a></div>
+<button type="button" class="vp-close" aria-label="Close video">×</button>
+</div>
+</div>
 
 <script src="cloud-videos.js?v=cloud5"></script>
-<script defer src="hls.light.min.js"></script>
-<script src="cinema.js?v=screen8"></script>
-<script src="portfolio.js?v=screen8"></script>
+<script src="portfolio.js?v=p1"></script>
 <script src="categories.js"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script src="youtube-status.js"></script>
-<script src="timeline.js"></script>
+<script src="timeline.js?v=p1"></script>
 <script src="media-hover.js"></script>
-<script id="mobile-centred-reel-playback" src="client-strip.js?v=playback3"></script>
-<script src="mobile-reels.js?v=playback3"></script>
+<script id="mobile-centred-reel-playback" src="client-strip.js?v=p1"></script>
+<script src="mobile-reels.js?v=p1"></script>
+<script src="video-player.js?v=p1"></script>
 <script src="project-brief.js"></script>
 </body>
 </html>
