@@ -23,7 +23,7 @@
    if(current===closest)return;
    pauseCurrent();
    if(closest){
-     current=closest;
+     current=closest; if(current.dataset.preview)loadPreview(current);
      current.muted=true;current.playsInline=true;
      current.play().catch(()=>{if(current===closest)current=null;});
    }

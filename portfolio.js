@@ -36,7 +36,7 @@ function artwork(p){
 
  if(p.externalUrl)return '<a class="art" href="'+p.externalUrl+'" target="_blank" rel="noopener" aria-label="Watch ISHAREY on YouTube"><img src="https://i.ytimg.com/vi/5S7Wy1Gt-Jc/hqdefault.jpg" alt="ISHAREY — AtharvaMusic, T-Series" style="width:100%;height:100%;object-fit:cover"></a>';
  if(p.video)return '<div class="art remote-project" aria-label="'+p.title+'"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none" src="https://www.youtube.com/embed/'+p.video+'?autoplay=1&mute=1&loop=1&playlist='+p.video+'&controls=0&playsinline=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + '" title="'+p.title+'" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="origin"></iframe><span class="asset-label">MUSIC VISUALIZER</span></div>';
- if(p.short && p.localVideo) return '<button class="art vertical short-cover" data-project="'+p.id+'" aria-label="Play '+p.title+'"><video muted playsinline loop preload="metadata" src="'+p.localVideo+'#t=0.1"></video><span class="play">▶</span></button>';if(p.localVideo)return '<button class="art local-project" data-project="'+p.id+'" aria-label="Play '+p.title+'"><video src="'+p.localVideo+'#t=1" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="asset-label">SELECTED WORK</span><span class="play">▶</span></button>';let inner='';if(p.type==='estate')inner='<div class="buildings"><i></i><i></i><i></i></div>';if(p.type==='saas')inner='<div class="ui"><b>A clearer workflow.</b><div class="bars"><i></i><i></i><i></i><i></i></div></div>';if(p.type==='podcast')inner='<div class="wave">'+Array.from({length:35},(_,i)=>'<i style="--h:'+((i*17%55)+8)+'px"></i>').join('')+'</div><div class="mic"></div>';if(p.type==='music')inner='<div class="orb"></div>';if(p.type==='talk')inner='<div class="portrait"></div><div class="caption">Make every word count.</div>';let title=p.type.startsWith('motion')?'MAKE<br>IT <b>MOVE.</b>':p.type==='estate'?'A different<br>perspective.':p.type==='saas'?'Complex → clear.':p.type==='podcast'?'Worth a listen.':'Sound. Into sight.';return '<button class="art '+p.type+(p.short?' vertical':'')+'" data-project="'+p.id+'" aria-label="Open '+p.title+'"><span class="asset-label">'+(p.video?'REAL PROJECT · WATCH FILM':'ILLUSTRATIVE VIDEO PLACEHOLDER')+'</span>'+inner+'<span class="art-title">'+title+'</span><span class="play">▶</span></button>'}
+ if(p.short && p.localVideo) return '<button class="art vertical short-cover" data-project="'+p.id+'" aria-label="Play '+p.title+'"><video muted playsinline loop preload="none" data-preview="'+p.localVideo+'#t=0.1"></video><span class="play">▶</span></button>';if(p.localVideo)return '<button class="art local-project" data-project="'+p.id+'" aria-label="Play '+p.title+'"><video data-preview="'+p.localVideo+'#t=1" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="asset-label">SELECTED WORK</span><span class="play">▶</span></button>';let inner='';if(p.type==='estate')inner='<div class="buildings"><i></i><i></i><i></i></div>';if(p.type==='saas')inner='<div class="ui"><b>A clearer workflow.</b><div class="bars"><i></i><i></i><i></i><i></i></div></div>';if(p.type==='podcast')inner='<div class="wave">'+Array.from({length:35},(_,i)=>'<i style="--h:'+((i*17%55)+8)+'px"></i>').join('')+'</div><div class="mic"></div>';if(p.type==='music')inner='<div class="orb"></div>';if(p.type==='talk')inner='<div class="portrait"></div><div class="caption">Make every word count.</div>';let title=p.type.startsWith('motion')?'MAKE<br>IT <b>MOVE.</b>':p.type==='estate'?'A different<br>perspective.':p.type==='saas'?'Complex → clear.':p.type==='podcast'?'Worth a listen.':'Sound. Into sight.';return '<button class="art '+p.type+(p.short?' vertical':'')+'" data-project="'+p.id+'" aria-label="Open '+p.title+'"><span class="asset-label">'+(p.video?'REAL PROJECT · WATCH FILM':'ILLUSTRATIVE VIDEO PLACEHOLDER')+'</span>'+inner+'<span class="art-title">'+title+'</span><span class="play">▶</span></button>'}
 function card(p,n){return '<article class="card">'+artwork(p)+'<div class="meta"><div><h3>'+p.title+'</h3><p>'+p.sub+'</p></div><span>'+String(n+1).padStart(2,'0')+'</span></div></article>'}
 document.querySelector('#featured').innerHTML=data.filter(p=>p.featured).map(p=>p.id==='saas-v1'?{...p,localVideo:'reel-previews/saas-featured-original.mp4'}:p.id==='milad-teaser'?{...p,localVideo:'reel-previews/featured-02-latest.mp4'}:p.id==='simpson-vsl'?{...p,title:'Bagul edit',sub:'Video editing',localVideo:'reel-previews/bagul-edit.mp4'}:p).map(card).join('');const shortFormReels = data.filter(p => p.short && p.id !== 'motion-youtube-vertical').slice(0, 9)
   .map(p => {
@@ -58,6 +58,29 @@ function openDialog(html){returnFocus=document.activeElement;body.innerHTML=html
 document.addEventListener('click',e=>{let b=e.target.closest('[data-project]');if(!b)return;let p=(b.closest("#shorts") ? shortFormReels : b.closest("#featured") ? data.map(p=>p.id==='saas-v1'?{...p,localVideo:'reel-previews/saas-featured-original.mp4'}:p.id==='milad-teaser'?{...p,localVideo:'reel-previews/featured-02-latest.mp4'}:p.id==='simpson-vsl'?{...p,title:'Bagul edit',sub:'Video editing',localVideo:'reel-previews/bagul-edit.mp4'}:p) : data).find(x=>x.id===b.dataset.project);openDialog('<h2>'+p.title+'</h2><p>'+p.sub+'</p>'+(p.localVideo?'<video controls autoplay playsinline preload="metadata" style="width:100%;max-height:70vh;background:#000" src="'+p.localVideo+'"></video>':p.video?'<iframe src="https://www.youtube.com/embed/'+p.video+'" class="'+(p.short?'short-player':'')+'" title="'+p.title+'" referrerpolicy="origin" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><p><a class="pill" href="https://www.youtube.com/watch?v='+p.video+'" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>':'<div class="demo-panel"><span class="number">VIDEO SLOT / PROTOTYPE</span><p>Your finished video will play here. The artwork on this prototype is an illustration, not a frame from your work.</p></div>'))});
 document.querySelector('.close').onclick=()=>modal.close();modal.addEventListener('close',()=>{body.innerHTML='';returnFocus?.focus()});modal.addEventListener('click',e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 
+
+function loadPreview(video){
+ if(!video.hasAttribute('src')){
+  video.preload='metadata';
+  video.src=video.dataset.preview;
+ }
+}
+const nearPreview=new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){
+  loadPreview(entry.target);
+  nearPreview.unobserve(entry.target);
+ }
+},{rootMargin:'220px 100px'});
+const visibleProject=new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(isIntersecting){loadPreview(target);target.play().catch(()=>{});}
+  else target.pause();
+ }
+});
+document.querySelectorAll('video[data-preview]').forEach(video=>{
+ nearPreview.observe(video);
+ if(video.closest('.local-project'))visibleProject.observe(video);
+});
 const strip=document.querySelector('#shorts');
 let hoveredShort;
 let previewTimer;
@@ -70,7 +93,7 @@ strip.addEventListener('pointerover', event => {
   const card = event.target.closest('.short-cover');
   if (event.pointerType !== 'mouse' || event.buttons || !card || card === hoveredShort) return;
   stopShortPreview();
-  hoveredShort = card;
+  hoveredShort = card; const clip=card.querySelector('video[data-preview]'); if(clip)loadPreview(clip);
   previewTimer = setTimeout(() => {
     if (card.matches(':hover')) card.querySelector('video')?.play().catch(() => {});
   }, 180);
