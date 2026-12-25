@@ -6,11 +6,12 @@
  *    video frame, poster and native controls always paint.
  *  - Poster is set before any network request: the player is visibly correct
  *    from the first frame, even while buffering or if autoplay is blocked.
- *  - High quality from the first frame: playback is held until ~5s of
- *    the file is buffered (sharp poster + spinner cover the wait), and
- *    the video only fades in once actually playing. No low-quality
- *    startup ramp (the old instant-start progressive playback looked
- *    soft for the first 5-6 seconds while the buffer filled).
+ *  - High quality from the first frame without a long wait: playback
+ *    is held until ~2.5s of the file is buffered (sharp poster +
+ *    spinner cover the wait), and the video only fades in once
+ *    actually playing. No low-quality startup ramp, no 5s freeze.
+ *  - Intent pre-warming: hovering/finger-down on a card starts
+ *    downloading that video's primary source before the click lands.
  *  - Strict fallback chain per video:
  *      Cloudinary (capped/q_auto:best) -> Cloudinary (original) -> light/<file> -> local file
  *    Advances on a real playback error or on a genuine stall (no progress
@@ -71,7 +72,7 @@
     return map[src] || map[cleanSrc(src)] || null;
   }
   function cloudTransformed(url, portrait) {
-    return url.replace("/video/upload/", "/video/upload/" + (portrait ? "w_1080" : "w_1920") + ",q_auto:best/");
+    return url.replace("/video/upload/", "/video/upload/" + (portrait ? "w_1080" : "w_1920") + ",q_auto/");
   }
   function cloudPoster(url) {
     return url.replace("/video/upload/", "/video/upload/so_0/").replace(/\.mp4$/i, ".jpg");
@@ -145,7 +146,7 @@
   function maybePlay(myToken) {
     if (myToken !== token || overlay.hidden || !wantPlay || !gatePending) return;
     if (video.readyState >= 4) { tryPlay(myToken); return; }
-    if (video.readyState >= 3 && bufferedAhead() >= 5) tryPlay(myToken);
+    if (video.readyState >= 3 && bufferedAhead() >= 2.5) tryPlay(myToken);
   }
   function startWatchdog(myToken) {
     stopWatchdog();
@@ -209,7 +210,7 @@
        whatever is buffered rather than waiting forever on slow links. */
     gateTimers.push(setTimeout(function () {
       if (myToken === token && gatePending && video.readyState >= 2) tryPlay(myToken);
-    }, 8000));
+    }, 6000));
     startWatchdog(myToken);
     maybePlay(myToken);
   }
@@ -252,7 +253,7 @@
       var myToken = token;
       gateTimers.push(setTimeout(function () {
         if (myToken === token && gatePending && video.readyState >= 2) tryPlay(myToken);
-      }, 1800));
+      }, 1200));
     }
     maybePlay(token);
   });
@@ -379,6 +380,61 @@
     resumeAt = 0;
     wantPlay = true;
     loadSource(0, token);
+  });
+
+  /* ---------------------------------------------------------------
+     Intent pre-warming: start fetching a video's primary source as
+     soon as the user shows intent (hover dwell / finger down), so
+     the click-to-play buffer is already partly filled. Single
+     shared element: moving to another card replaces the download.
+     --------------------------------------------------------------- */
+  var prewarmVideo = null;
+  var prewarmTimer = null;
+  var prewarmedSrc = "";
+  function ensurePrewarm() {
+    if (!prewarmVideo) {
+      prewarmVideo = document.createElement("video");
+      prewarmVideo.className = "vp-prewarm";
+      prewarmVideo.preload = "auto";
+      prewarmVideo.muted = true;
+      prewarmVideo.setAttribute("aria-hidden", "true");
+      prewarmVideo.style.display = "none";
+      document.body.appendChild(prewarmVideo);
+    }
+    return prewarmVideo;
+  }
+  function prewarm(src) {
+    if (!src || document.hidden) return;
+    var conn = navigator.connection;
+    if (conn && (conn.saveData || /(^|\b)(slow-2g|2g)$/.test(conn.effectiveType || ""))) return;
+    var url = buildSources(src)[0];
+    if (!url || url === prewarmedSrc) return;
+    if (!overlay.hidden && video.getAttribute("src") === url) return;
+    prewarmedSrc = url;
+    var pv = ensurePrewarm();
+    pv.src = url;
+    pv.load();
+  }
+  function srcFromCard(card) {
+    if (!card || !card.querySelector) return "";
+    var t = card.querySelector("[data-testimonial-video]");
+    if (t) return t.dataset.testimonialVideo;
+    var v = card.querySelector("video[data-preview]");
+    return v ? v.dataset.preview.split("#")[0] : "";
+  }
+  document.addEventListener("pointerover", function (e) {
+    var card = e.target.closest && e.target.closest("[data-project],.testimonial-photo");
+    if (!card || (e.relatedTarget && card.contains(e.relatedTarget))) return;
+    clearTimeout(prewarmTimer);
+    var src = srcFromCard(card);
+    prewarmTimer = setTimeout(function () { prewarm(src); }, 250);
+  });
+  document.addEventListener("pointerdown", function (e) {
+    /* Touch/pen only: mouse users already get the hover-dwell prewarm,
+       and a mouse press often means "start dragging the carousel". */
+    if (e.pointerType === "mouse") return;
+    var card = e.target.closest && e.target.closest("[data-project],.testimonial-photo");
+    if (card) prewarm(srcFromCard(card));
   });
 
   /* Global used by portfolio.js / mobile-reels.js / timeline.js click handlers. */
