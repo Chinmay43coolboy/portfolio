@@ -62,7 +62,10 @@ document.querySelector('.close').onclick=()=>modal.close();modal.addEventListene
 function loadPreview(video){
  if(!video.hasAttribute('src')){
   video.preload='metadata';
-  video.src=video.dataset.preview;
+  document.querySelectorAll('video[data-preview][src]').forEach(other=>{
+   if(other!==video){other.pause();other.removeAttribute('src');other.load()}
+  });
+  video.src='clips/'+video.dataset.preview.split('#')[0].split('/').pop();
  }
 }
 
@@ -105,14 +108,14 @@ let hoveredShort;
 let previewTimer;
 function stopShortPreview() {
   clearTimeout(previewTimer);
-  const video = hoveredShort?.querySelector('video'); if (video) { video.pause(); if (video.readyState) video.currentTime = 0.1; }
+  const video = hoveredShort?.querySelector('video'); if (video) { video.pause(); if(video.readyState)video.currentTime=0; }
   hoveredShort = null;
 }
 strip.addEventListener('pointerover', event => {
   const card = event.target.closest('.short-cover');
   if (event.pointerType !== 'mouse' || event.buttons || !card || card === hoveredShort) return;
   stopShortPreview();
-  hoveredShort = card; const clip=card.querySelector('video[data-preview]'); if(clip)loadPreview(clip);
+  hoveredShort = card;
   previewTimer = setTimeout(() => {
     if (card.matches(':hover')) previewCard(card);
   }, 180);
@@ -191,7 +194,7 @@ document.querySelector('.bin-grid').innerHTML = workCategories.map((category, in
  const media = collectionMedia[index];
  const binImages = {"podcasts-creators":"artwork/image-0fd80baf5d32.png","brand-films":"https://i.ytimg.com/vi/-0jir3dFFWI/hqdefault.jpg","brands-sales":"artwork/image-42e24308b747.png","motion-saas":"artwork/image-dc51fe8b9111.png"};
  const thumbnail = category.slug === 'brands-sales' ? "<span class=\"bin-portraits\"><img src=\"artwork/image-42e24308b747.png\" alt=\"\"><img src=\"artwork/image-e263281f3ba2.png\" alt=\"\"><img src=\"artwork/image-a2081aec8c76.png\" alt=\"\"></span>" : binImages[category.slug] ? '<img src="' + binImages[category.slug] + '" alt="" loading="lazy">' : media.video
-   ? '<video muted playsinline preload="metadata" src="' + media.video + '#t=2" aria-hidden="true"></video>'
+   ? '<img loading="lazy" alt="" src="posters/'+(['property-lodha','saas-v1','milad-teaser','ad-3b','music-hybrid'][index])+'.jpg">'
    : '<img src="' + (media.youtube ? 'https://i.ytimg.com/vi/' + media.youtube + '/hqdefault.jpg' : media.image) + '" alt="" loading="lazy">';
  return '<a class="bin-card" href="#work/' + category.slug + '"><span class="bin-thumb">' + thumbnail + '</span>' + category.name + '</a>';
 }).join('');
