@@ -246,7 +246,9 @@ function renderCategoryRoute(){
    page.querySelector('.category-description').remove();
    page.querySelector('h1').innerHTML='<span class="estate-title-real">Social</span> &amp; Events';
  }
+ page.classList.toggle('real-estate-page',c.slug==='real-estate');
  if(c.slug==='real-estate'){page.querySelector(':scope > .number')?.remove();page.querySelector('h1').innerHTML='<span class="estate-title-real">Real</span> Estate';}
+ page.querySelectorAll('.category-videos .meta p').forEach(label=>label.remove());
 page.classList.toggle('vertical-edits-page',c.slug==='brands-sales');if(c.slug==='brands-sales'){page.querySelector('.category-description')?.remove();page.querySelector(':scope > .number')?.remove();}
  page.classList.toggle('creator-two-videos',c.slug==='podcasts-creators');
  if(c.slug==='podcasts-creators'){page.querySelector('.category-description')?.remove();page.querySelector(':scope > .number')?.remove();page.querySelector('h1').innerHTML='<span class="creator-title-accent">Podcasts</span> &amp; Creators';}
