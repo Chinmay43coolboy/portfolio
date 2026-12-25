@@ -78,8 +78,9 @@
     return url.replace("/video/upload/", "/video/upload/so_0/").replace(/\.mp4$/i, ".jpg");
   }
   function setStagePortrait(portrait) {
-    stage.classList.toggle("portrait", portrait);
-    stage.classList.toggle("landscape", !portrait);
+    stage.classList.toggle("vp-portrait", portrait);
+    stage.classList.toggle("vp-landscape", !portrait);
+    stage.style.setProperty("--vp-ratio", portrait ? "0.5625" : String(16 / 9));
   }
 
   var token = 0;          // invalidates handlers from superseded loads
@@ -281,13 +282,16 @@
       startWatchdog(token);
     }
   });
+  function fitVideoFrame() {
+    if (overlay.hidden || !video.videoWidth || !video.videoHeight) return;
+    setStagePortrait(video.videoHeight > video.videoWidth);
+    stage.style.setProperty("--vp-ratio", String(video.videoWidth / video.videoHeight));
+  }
   video.addEventListener("loadedmetadata", function () {
-    if (overlay.hidden) return;
-    if (video.videoWidth && video.videoHeight) {
-      setStagePortrait(video.videoHeight > video.videoWidth);
-    }
-    maybePlay(token);
+    fitVideoFrame();
+    if (!overlay.hidden) maybePlay(token);
   });
+  video.addEventListener("resize", fitVideoFrame);
   video.addEventListener("error", function () {
     /* Errors must advance the chain even while "switching" (a 404 arrives
        before canplay). Our own src swaps abort with code 1 / no error. */

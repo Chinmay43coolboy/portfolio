@@ -11,20 +11,18 @@
 }
 html.vp-locked{overflow:hidden}
 .vp-stage{
+  --vp-ratio:1.7777777778;
   position:relative;overflow:hidden;border-radius:12px;
-  /* poster backdrop (set from JS) sits behind the transparent video */
+  inset:auto;align-self:center;justify-self:center;margin:0;
+  /* Match the actual video aspect ratio, within the padded viewport. */
   background:#000 center / contain no-repeat;
   box-shadow:0 18px 80px rgba(0,0,0,.7);
-  width:min(94vw,1400px,calc((100vh - 40px) * 16 / 9));
-  aspect-ratio:16/9;
+  width:min(calc(100vw - 40px),1400px,calc((100vh - 40px) * var(--vp-ratio)));
+  height:auto;aspect-ratio:var(--vp-ratio);
 }
-.vp-stage.portrait{
-  width:min(94vw,calc((100vh - 40px) * 9 / 16));
-  aspect-ratio:9/16;
-}
+.vp-stage.vp-portrait{--vp-ratio:.5625}
 @supports (height:100dvh){
-  .vp-stage{width:min(94vw,1400px,calc((100dvh - 40px) * 16 / 9))}
-  .vp-stage.portrait{width:min(94vw,calc((100dvh - 40px) * 9 / 16))}
+  .vp-stage{width:min(calc(100vw - 40px),1400px,calc((100dvh - 40px) * var(--vp-ratio)))}
 }
 .vp-video{
   position:absolute;inset:0;z-index:1;
