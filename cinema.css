@@ -1,9 +1,20 @@
-#modal:has(.cinema){padding:0;border:0;border-radius:12px;background:#000;width:fit-content;max-width:94vw;max-height:92dvh;overflow:hidden;box-shadow:0 12px 70px #0009}
-#modal:has(.cinema)::backdrop{background:rgba(0,0,0,.87);backdrop-filter:blur(3px)}
-#modal:has(.cinema) .close{position:absolute;z-index:3;right:10px;top:10px;background:#0008;border:0;color:white;font:24px/1 Arial;transition:opacity .2s;cursor:pointer}
-@media(hover:hover){#modal:has(.cinema):not(:hover) .close:not(:focus-visible){opacity:0}}
-#modalContent .cinema video{display:block;width:min(88vw,150dvh,1500px);height:auto;max-height:86dvh;min-height:0;object-fit:contain;background:#000}
-#modalContent .cinema.portrait video{width:min(92vw,48.375dvh);height:auto;max-height:86dvh}
+
+#modal[open]:has(.cinema){
+ position:fixed; inset:0; margin:auto; padding:0; border:0;
+ width:min(92vw,149dvh,1500px); height:auto; aspect-ratio:16/9;
+ max-width:94vw;max-height:88dvh;overflow:hidden;border-radius:12px;
+ background:#000;box-shadow:0 12px 70px #000a;display:block;
+}
+#modal[open]:has(.cinema.portrait){width:min(92vw,48.375dvh);aspect-ratio:9/16}
+#modal:has(.cinema)::backdrop{background:rgba(0,0,0,.88)}
+#modal:has(.cinema) .close{position:absolute;z-index:10;right:10px;top:10px;background:#0009;border:0;color:white;font:24px/1 Arial;cursor:pointer}
+#modal[open]:has(.cinema) #modalContent,
+#modal[open] #modalContent .cinema,
+#modal[open] #modalContent .cinema video{
+ position:absolute;inset:0;width:100%;height:100%;max-height:none;min-height:0;
+ display:block;opacity:1;visibility:visible;margin:0;padding:0;object-fit:contain;background:#000
+}
+.cinema aside{z-index:4}
 .cinema aside{position:absolute;inset:40% 0 auto;text-align:center;background:#000c;padding:16px;color:white}
 .cinema aside[hidden]{display:none}
 #shorts .short-cover>.still,#featured .local-project>.still{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none;opacity:1;filter:none}

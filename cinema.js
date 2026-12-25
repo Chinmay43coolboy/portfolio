@@ -1,7 +1,7 @@
 function playPortfolioVideo(src,poster,title){
  document.querySelectorAll('video').forEach(v=>{
   v.pause();
-  if(v.dataset.preview&&v.hasAttribute('src')){v.removeAttribute('src');v.load()}
+  if(v.closest('#shorts')&&v.dataset.preview&&v.hasAttribute('src')){v.removeAttribute('src');v.load()}
  });
  openDialog('<div class="cinema"><video controls playsinline preload="auto"></video><aside hidden>Playback failed. <button type="button">Retry</button> <a target="_blank" rel="noopener">Open video directly</a></aside></div>');
  const v=body.querySelector('video'),box=v.parentElement,err=box.querySelector('aside');
