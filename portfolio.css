@@ -1100,3 +1100,43 @@ dialog:has(.bts-expanded)::backdrop{background:#000c;backdrop-filter:blur(8px);a
   transform-origin:top left;
   transform:scale(var(--yt-scale-x,1),var(--yt-scale-y,1));
 }
+
+
+/* Music & Visualizers: three landscape films down the left, portrait on the right. */
+#categoryPage.music-visualizers-page .category-videos {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(3,auto);
+  gap:clamp(14px,2vw,24px) clamp(12px,2vw,24px);
+  align-items:start;
+  max-width:1040px;
+  margin-inline:auto;
+}
+#categoryPage.music-visualizers-page .category-videos > .card {min-width:0;align-self:start}
+#categoryPage.music-visualizers-page .card:nth-child(1){grid-column:1;grid-row:1}
+#categoryPage.music-visualizers-page .card:nth-child(2){grid-column:2;grid-row:1 / 4}
+#categoryPage.music-visualizers-page .card:nth-child(3){grid-column:1;grid-row:2}
+#categoryPage.music-visualizers-page .card:nth-child(4){grid-column:1;grid-row:3}
+#categoryPage.music-visualizers-page .category-videos .art{
+  display:block;position:relative;width:100%;height:auto;min-height:0;
+  aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0b0b0b;
+}
+#categoryPage.music-visualizers-page .category-videos .art.vertical{aspect-ratio:9/16;max-height:none}
+#categoryPage.music-visualizers-page .music-poster,
+#categoryPage.music-visualizers-page .music-card-preview video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;
+}
+#categoryPage.music-visualizers-page .music-card-preview video{opacity:0}
+#categoryPage.music-visualizers-page .music-card-preview.playing video{opacity:1}
+#categoryPage.music-visualizers-page .music-youtube-preview iframe{
+  position:absolute;top:0;left:0;width:640px!important;height:360px!important;
+  max-width:none!important;max-height:none!important;border:0;pointer-events:none;
+  transform-origin:0 0;transform:scale(var(--music-yt-scale,.5));
+}
+#categoryPage.music-visualizers-page .art::after{display:none}
+#categoryPage.music-visualizers-page .play{z-index:3}
+#categoryPage.music-visualizers-page .meta{margin-top:8px}
+@media(max-width:560px){
+  #categoryPage.music-visualizers-page .category-videos{gap:15px 12px;margin-inline:0}
+  #categoryPage.music-visualizers-page .meta h3{font-size:13px;line-height:1.25}
+}

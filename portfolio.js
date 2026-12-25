@@ -27,6 +27,8 @@ const data=[
 {id:'visualizer-one',title:'Kaam 25 / Martin Madarazo',sub:'Music visualizer',type:'music',cat:[4],localVideo:'assets/kaam-25-visualizer.mp4'},
 {id:'visualizer-two',title:'Visualizer / 02',sub:'Music visuals',type:'music',cat:[4],video:'HYcs6fAq4vg'}];
 function artwork(p){
+ if(p.musicPreview)return '<button type="button" class="art music-card-preview'+(p.short?' vertical':'')+'" data-project="'+p.id+'" aria-label="Play '+p.title+'"><img class="music-poster" src="'+p.poster+'" alt="" loading="eager"><video muted loop playsinline preload="none" poster="'+p.poster+'" data-music-preview="'+p.musicPreview+'" data-preview="'+p.localVideo+'" aria-hidden="true"></video><span class="play" aria-hidden="true">▶</span></button>';
+ if(p.musicYoutube)return '<a class="art music-youtube-preview" href="https://www.youtube.com/watch?v='+p.video+'" target="_blank" rel="noopener" aria-label="Watch '+p.title+' on YouTube"><img class="music-poster" src="https://i.ytimg.com/vi/'+p.video+'/hqdefault.jpg" alt="" loading="eager"><iframe src="https://www.youtube.com/embed/'+p.video+'?autoplay=1&mute=1&loop=1&playlist='+p.video+'&controls=0&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin)+'" title="'+p.title+'" tabindex="-1" aria-hidden="true" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><span class="play" aria-hidden="true">▶</span></a>';
  if(p.id==='vertical-edit-4'&&p.localVideo)return '<button class="art vertical-local-preview" data-local-hover data-local-src="'+p.localVideo+'" aria-label="Play Ido Lederman"><video src="'+p.localVideo+'#t=0.1" muted loop playsinline preload="metadata"></video></button>';
 
  if (p.id?.startsWith('vertical-edit-') && p.hoverYoutube) {
@@ -239,13 +241,21 @@ function renderCategoryRoute(){
    id: 'brand-film-' + (index + 1), title: 'Brand Film / 0' + (index + 1), sub: '', type: 'creator-hover', hoverYoutube
  }));
  page.classList.toggle('brand-films-page', c.slug === 'brand-films');
- const list=(c.slug==='brand-films'?brandFilms:c.slug==='social-events'?socialEvents:c.slug==='real-estate'?estateProjects:c.slug==='brands-sales'?[{"id":"vertical-edit-1","title":"Vertical Edit / 01","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"0LC2CM3dDVw"},{"id":"vertical-edit-2","title":"Vertical Edit / 02","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"3nqwTIdbVqo"},{"id":"vertical-edit-3","title":"Vertical Edit / 03","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"Jn0iJJYcuuI"},{"id":"vertical-edit-4","title":"Vertical Edit / 04","sub":"","type":"creator-hover","cat":[1],"short":true,"localVideo":"assets/Ido%20lederman.mp4"},{"id":"vertical-edit-5","title":"Vertical Edit / 05","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"A-lWc2pUlTc"}]:c.slug==='podcasts-creators'?[data.find(p=>p.id==='milad-teaser'),{id:'creator-milad-video',title:'story telling edit',video:'IPO7RXg8twY'},{id:'creator-horizontal-02',title:'VSL Edit',sub:'Creator video',type:'podcast',cat:[2],video:'zlJ1bJ3OI2w'},{id:'creator-horizontal-03',title:'Podcast Teaser 02',sub:'Creator video',type:'podcast',cat:[2],video:'fq-pdTcr8io'}]:c.slug==='motion-saas'?data.filter(p=>['saas-v1','saas-youtube-02','motion-youtube-vertical','soft-drink-motion'].includes(p.id)):data.filter(c.match)).map(p=>c.slug==='podcasts-creators'?{...p,title:p.id==='milad-teaser'?'Podcast Teaser 01':p.title,type:'creator-hover',localVideo:undefined,video:undefined,hoverYoutube:p.id==='milad-teaser'?'ZQ1RTVIicQ8':p.video}:p).map(p=>c.slug==='music-visualizers'&&p.id==='music-hybrid'?{id:'isharey',title:'ISHAREY / AtharvaMusic',sub:'T-Series · Music visualizer',type:'music',cat:[4],localVideo:'assets/v22%20Isharey.mp4'}:p);page.innerHTML='<a class="category-back" href="#library">← Back to collections</a><div class="number">THE WORK / '+c.name.toUpperCase()+'</div><h1>'+c.name+'</h1><p class="category-description">'+c.desc+'</p><div class="category-videos">'+list.map(card).join('')+'</div>';
+ const list=(c.slug==='brand-films'?brandFilms:c.slug==='social-events'?socialEvents:c.slug==='real-estate'?estateProjects:c.slug==='brands-sales'?[{"id":"vertical-edit-1","title":"Vertical Edit / 01","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"0LC2CM3dDVw"},{"id":"vertical-edit-2","title":"Vertical Edit / 02","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"3nqwTIdbVqo"},{"id":"vertical-edit-3","title":"Vertical Edit / 03","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"Jn0iJJYcuuI"},{"id":"vertical-edit-4","title":"Vertical Edit / 04","sub":"","type":"creator-hover","cat":[1],"short":true,"localVideo":"assets/Ido%20lederman.mp4"},{"id":"vertical-edit-5","title":"Vertical Edit / 05","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"A-lWc2pUlTc"}]:c.slug==='podcasts-creators'?[data.find(p=>p.id==='milad-teaser'),{id:'creator-milad-video',title:'story telling edit',video:'IPO7RXg8twY'},{id:'creator-horizontal-02',title:'VSL Edit',sub:'Creator video',type:'podcast',cat:[2],video:'zlJ1bJ3OI2w'},{id:'creator-horizontal-03',title:'Podcast Teaser 02',sub:'Creator video',type:'podcast',cat:[2],video:'fq-pdTcr8io'}]:c.slug==='motion-saas'?data.filter(p=>['saas-v1','saas-youtube-02','motion-youtube-vertical','soft-drink-motion'].includes(p.id)):data.filter(c.match)).map(p=>c.slug==='podcasts-creators'?{...p,title:p.id==='milad-teaser'?'Podcast Teaser 01':p.title,type:'creator-hover',localVideo:undefined,video:undefined,hoverYoutube:p.id==='milad-teaser'?'ZQ1RTVIicQ8':p.video}:p).map(p=>{
+   if(c.slug!=='music-visualizers')return p;
+   if(p.id==='music-hybrid')return {id:'isharey',title:'ISHAREY / AtharvaMusic',sub:'T-Series · Music visualizer',type:'music',cat:[4],localVideo:'assets/v22%20Isharey.mp4',musicPreview:'assets/v22%20Isharey.mp4#t=1',poster:'https://i.ytimg.com/vi/5S7Wy1Gt-Jc/hqdefault.jpg'};
+   if(p.id==='tu-hi-meri-shab-hai')return {...p,musicPreview:'clips/tu-hi-meri-shab-hai-small.mp4',poster:'posters/tu-hi-meri-shab-hai.jpg'};
+   if(p.id==='visualizer-one')return {...p,musicPreview:'featured-previews/kaam-25.mp4',poster:'posters/music-hybrid.jpg'};
+   if(p.id==='visualizer-two')return {...p,musicYoutube:true};
+   return p;
+ });page.innerHTML='<a class="category-back" href="#library">← Back to collections</a><div class="number">THE WORK / '+c.name.toUpperCase()+'</div><h1>'+c.name+'</h1><p class="category-description">'+c.desc+'</p><div class="category-videos">'+list.map(card).join('')+'</div>';
  if(c.slug==='brand-films'){page.querySelector(':scope > .number')?.remove();}
  if(c.slug==='social-events'){
    page.querySelector(':scope > .number').remove();
    page.querySelector('.category-description').remove();
    page.querySelector('h1').innerHTML='<span class="estate-title-real">Social</span> &amp; Events';
  }
+ page.classList.toggle('music-visualizers-page',c.slug==='music-visualizers');
  page.classList.toggle('real-estate-page',c.slug==='real-estate');
  if(c.slug==='real-estate'){page.querySelector(':scope > .number')?.remove();page.querySelector('h1').innerHTML='<span class="estate-title-real">Real</span> Estate';}
  page.querySelectorAll('.category-videos .meta p').forEach(label=>label.remove());
@@ -256,6 +266,32 @@ page.classList.toggle('vertical-edits-page',c.slug==='brands-sales');if(c.slug==
  page.classList.remove('animate-enter');requestAnimationFrame(()=>page.classList.add('animate-enter'));document.title=c.name+' — Chinmay';window.scrollTo({top:0,behavior:'instant'});
 }
 window.addEventListener('hashchange',renderCategoryRoute);renderCategoryRoute();
+
+// Only load muted local music previews while their cards are visible.
+let musicPreviewFrame=0;
+function syncMusicCategoryPreviews(){
+ musicPreviewFrame=0;
+ const route=location.hash==='#work/music-visualizers';
+ const enabled=route&&!document.hidden&&!document.querySelector('#modal[open]')&&document.getElementById('videoPlayer')?.hidden!==false&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('#categoryPage video[data-music-preview]').forEach(v=>{
+   const r=v.getBoundingClientRect(),visible=r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight;
+   if(!enabled||!visible){if(!v.paused)v.pause();return}
+   if(!v.hasAttribute('src'))v.src=v.dataset.musicPreview;
+   if(v.paused&&!v.error)v.play().catch(()=>{});
+ });
+ document.querySelectorAll('#categoryPage .music-youtube-preview').forEach(host=>{
+   if(host.clientWidth)host.style.setProperty('--music-yt-scale',String(host.clientWidth/640));
+ });
+}
+function scheduleMusicCategoryPreviews(){if(!musicPreviewFrame)musicPreviewFrame=requestAnimationFrame(syncMusicCategoryPreviews)}
+window.addEventListener('hashchange',scheduleMusicCategoryPreviews);
+window.addEventListener('resize',scheduleMusicCategoryPreviews);
+window.addEventListener('scroll',scheduleMusicCategoryPreviews,{passive:true});
+document.addEventListener('visibilitychange',scheduleMusicCategoryPreviews);
+const musicPlayerObserver=new MutationObserver(scheduleMusicCategoryPreviews);
+for(const node of [document.getElementById('videoPlayer'),document.getElementById('modal')])if(node)musicPlayerObserver.observe(node,{attributes:true,attributeFilter:['hidden','open']});
+scheduleMusicCategoryPreviews();
+
 document.addEventListener('click', event => {
   const button = event.target.closest('[data-vertical-youtube]');
   if (!button) return;

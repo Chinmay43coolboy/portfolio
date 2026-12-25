@@ -69,7 +69,7 @@
   }
   function cloudFor(src) {
     var map = window.portfolioCloud || {};
-    return map[src] || map[cleanSrc(src)] || null;
+    return map[src] || map[cleanSrc(src)] || (cleanSrc(src)==="assets/tu-hi-meri-shab-hai.mp4" ? map["reel-previews/tu-hi-meri-shab-hai-small.mp4"] : null) || null;
   }
   function cloudTransformed(url, portrait) {
     return url.replace("/video/upload/", "/video/upload/" + (portrait ? "w_1080" : "w_1920") + ",q_auto/");
@@ -226,6 +226,17 @@
       if (url && !seen.has(url)) { seen.add(url); out.push(url); }
     }
     var cloud = cloudFor(src) || cloudFor(clean);
+    if (file === "tu-hi-meri-shab-hai.mp4") {
+      push(clean);
+      push(cloud);
+      return out;
+    }
+    if (file === "kaam-25-visualizer.mp4") {
+      push(cloud);
+      push("light/" + file);
+      push(clean);
+      return out;
+    }
     if (cloud) {
       push(cloudTransformed(cloud, portrait));
       push(cloud);
