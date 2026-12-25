@@ -1140,3 +1140,26 @@ dialog:has(.bts-expanded)::backdrop{background:#000c;backdrop-filter:blur(8px);a
   #categoryPage.music-visualizers-page .category-videos{gap:15px 12px;margin-inline:0}
   #categoryPage.music-visualizers-page .meta h3{font-size:13px;line-height:1.25}
 }
+
+/* Music YouTube dialog: the whole iframe is scaled, so small screens do not
+   show a shrunken player in one corner. */
+#modal.music-youtube-modal {
+  width:min(calc(100vw - 24px),1040px);
+  max-width:none;
+  padding:12px;
+  overflow:visible;
+  background:#0b0b0b;
+}
+#modal.music-youtube-modal .music-youtube-frame {
+  position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000;border-radius:8px;
+}
+#modal.music-youtube-modal .music-youtube-frame iframe {
+  position:absolute;left:0;top:0;display:block;
+  width:var(--music-frame-width,640px)!important;height:var(--music-frame-height,360px)!important;
+  max-width:none!important;max-height:none!important;
+  transform-origin:0 0;transform:scale(var(--music-frame-scale,1));border:0;
+}
+#modal.music-youtube-modal .music-youtube-fallback{
+  display:inline-block;font-size:12px;margin-top:8px;color:#efd52b;
+}
+#modal.music-youtube-modal .close{z-index:5}

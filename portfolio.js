@@ -27,8 +27,8 @@ const data=[
 {id:'visualizer-one',title:'Kaam 25 / Martin Madarazo',sub:'Music visualizer',type:'music',cat:[4],localVideo:'assets/kaam-25-visualizer.mp4'},
 {id:'visualizer-two',title:'Visualizer / 02',sub:'Music visuals',type:'music',cat:[4],video:'HYcs6fAq4vg'}];
 function artwork(p){
- if(p.musicPreview)return '<button type="button" class="art music-card-preview'+(p.short?' vertical':'')+'" data-project="'+p.id+'" aria-label="Play '+p.title+'"><img class="music-poster" src="'+p.poster+'" alt="" loading="eager"><video muted loop playsinline preload="none" poster="'+p.poster+'" data-music-preview="'+p.musicPreview+'" data-preview="'+p.localVideo+'" aria-hidden="true"></video><span class="play" aria-hidden="true">▶</span></button>';
- if(p.musicYoutube)return '<a class="art music-youtube-preview" href="https://www.youtube.com/watch?v='+p.video+'" target="_blank" rel="noopener" aria-label="Watch '+p.title+' on YouTube"><img class="music-poster" src="https://i.ytimg.com/vi/'+p.video+'/hqdefault.jpg" alt="" loading="eager"><iframe src="https://www.youtube.com/embed/'+p.video+'?autoplay=1&mute=1&loop=1&playlist='+p.video+'&controls=0&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin)+'" title="'+p.title+'" tabindex="-1" aria-hidden="true" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><span class="play" aria-hidden="true">▶</span></a>';
+ if(p.musicPreview)return '<button type="button" class="art music-card-preview'+(p.short?' vertical':'')+'" '+(p.musicYoutubeId?'data-music-youtube="'+p.musicYoutubeId+'"':'data-project="'+p.id+'"')+' aria-label="Play '+p.title+'"><img class="music-poster" src="'+p.poster+'" alt="" loading="eager"><video muted loop playsinline preload="none" poster="'+p.poster+'" data-music-preview="'+p.musicPreview+'" data-preview="'+p.localVideo+'" aria-hidden="true"></video><span class="play" aria-hidden="true">▶</span></button>';
+ if(p.musicYoutube)return '<a class="art music-youtube-preview" data-music-youtube="'+p.video+'" href="https://www.youtube.com/watch?v='+p.video+'" target="_blank" rel="noopener" aria-label="Watch '+p.title+' on YouTube"><img class="music-poster" src="https://i.ytimg.com/vi/'+p.video+'/hqdefault.jpg" alt="" loading="eager"><iframe src="https://www.youtube.com/embed/'+p.video+'?autoplay=1&mute=1&loop=1&playlist='+p.video+'&controls=0&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin)+'" title="'+p.title+'" tabindex="-1" aria-hidden="true" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><span class="play" aria-hidden="true">▶</span></a>';
  if(p.id==='vertical-edit-4'&&p.localVideo)return '<button class="art vertical-local-preview" data-local-hover data-local-src="'+p.localVideo+'" aria-label="Play Ido Lederman"><video src="'+p.localVideo+'#t=0.1" muted loop playsinline preload="metadata"></video></button>';
 
  if (p.id?.startsWith('vertical-edit-') && p.hoverYoutube) {
@@ -243,7 +243,7 @@ function renderCategoryRoute(){
  page.classList.toggle('brand-films-page', c.slug === 'brand-films');
  const list=(c.slug==='brand-films'?brandFilms:c.slug==='social-events'?socialEvents:c.slug==='real-estate'?estateProjects:c.slug==='brands-sales'?[{"id":"vertical-edit-1","title":"Vertical Edit / 01","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"0LC2CM3dDVw"},{"id":"vertical-edit-2","title":"Vertical Edit / 02","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"3nqwTIdbVqo"},{"id":"vertical-edit-3","title":"Vertical Edit / 03","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"Jn0iJJYcuuI"},{"id":"vertical-edit-4","title":"Vertical Edit / 04","sub":"","type":"creator-hover","cat":[1],"short":true,"localVideo":"assets/Ido%20lederman.mp4"},{"id":"vertical-edit-5","title":"Vertical Edit / 05","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"A-lWc2pUlTc"}]:c.slug==='podcasts-creators'?[data.find(p=>p.id==='milad-teaser'),{id:'creator-milad-video',title:'story telling edit',video:'IPO7RXg8twY'},{id:'creator-horizontal-02',title:'VSL Edit',sub:'Creator video',type:'podcast',cat:[2],video:'zlJ1bJ3OI2w'},{id:'creator-horizontal-03',title:'Podcast Teaser 02',sub:'Creator video',type:'podcast',cat:[2],video:'fq-pdTcr8io'}]:c.slug==='motion-saas'?data.filter(p=>['saas-v1','saas-youtube-02','motion-youtube-vertical','soft-drink-motion'].includes(p.id)):data.filter(c.match)).map(p=>c.slug==='podcasts-creators'?{...p,title:p.id==='milad-teaser'?'Podcast Teaser 01':p.title,type:'creator-hover',localVideo:undefined,video:undefined,hoverYoutube:p.id==='milad-teaser'?'ZQ1RTVIicQ8':p.video}:p).map(p=>{
    if(c.slug!=='music-visualizers')return p;
-   if(p.id==='music-hybrid')return {id:'isharey',title:'ISHAREY / AtharvaMusic',sub:'T-Series · Music visualizer',type:'music',cat:[4],localVideo:'assets/v22%20Isharey.mp4',musicPreview:'assets/v22%20Isharey.mp4#t=1',poster:'https://i.ytimg.com/vi/5S7Wy1Gt-Jc/hqdefault.jpg'};
+   if(p.id==='music-hybrid')return {id:'isharey',title:'ISHAREY / AtharvaMusic',sub:'T-Series · Music visualizer',type:'music',cat:[4],localVideo:'assets/v22%20Isharey.mp4',musicYoutubeId:'5S7Wy1Gt-Jc',musicPreview:'assets/v22%20Isharey.mp4#t=1',poster:'https://i.ytimg.com/vi/5S7Wy1Gt-Jc/hqdefault.jpg'};
    if(p.id==='tu-hi-meri-shab-hai')return {...p,musicPreview:'clips/tu-hi-meri-shab-hai-small.mp4',poster:'posters/tu-hi-meri-shab-hai.jpg'};
    if(p.id==='visualizer-one')return {...p,musicPreview:'featured-previews/kaam-25.mp4',poster:'posters/music-hybrid.jpg'};
    if(p.id==='visualizer-two')return {...p,musicYoutube:true};
@@ -291,6 +291,32 @@ document.addEventListener('visibilitychange',scheduleMusicCategoryPreviews);
 const musicPlayerObserver=new MutationObserver(scheduleMusicCategoryPreviews);
 for(const node of [document.getElementById('videoPlayer'),document.getElementById('modal')])if(node)musicPlayerObserver.observe(node,{attributes:true,attributeFilter:['hidden','open']});
 scheduleMusicCategoryPreviews();
+
+// Full YouTube playback for the two already-linked music videos.
+let musicEmbedResize;
+document.addEventListener('click',event=>{
+  const trigger=event.target.closest('#categoryPage [data-music-youtube]');
+  if(!trigger)return;
+  event.preventDefault();
+  const id=trigger.dataset.musicYoutube;
+  if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;
+  const title=trigger.getAttribute('aria-label');
+  modal.classList.add('music-youtube-modal');
+  openDialog('<div class="music-youtube-frame"><iframe title="'+title+'" width="640" height="360" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="music-youtube-fallback" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Watch on YouTube ↗</a>');
+  const host=body.querySelector('.music-youtube-frame'),frame=host.querySelector('iframe');
+  const fit=()=>{
+    if(!host.clientWidth)return;
+    const width=Math.max(384,host.clientWidth),height=Math.round(width*9/16);
+    frame.width=width;frame.height=height;
+    host.style.setProperty('--music-frame-width',width+'px');
+    host.style.setProperty('--music-frame-height',height+'px');
+    host.style.setProperty('--music-frame-scale',host.clientWidth/width);
+  };
+  fit();
+  frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
+  if(window.ResizeObserver){musicEmbedResize?.disconnect();musicEmbedResize=new ResizeObserver(fit);musicEmbedResize.observe(host);}
+});
+modal.addEventListener('close',()=>{musicEmbedResize?.disconnect();modal.classList.remove('music-youtube-modal')});
 
 document.addEventListener('click', event => {
   const button = event.target.closest('[data-vertical-youtube]');
