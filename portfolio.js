@@ -55,8 +55,8 @@ document.querySelector('#shorts').innerHTML = shortFormReels.map(card).join('');
 
 const modal=document.querySelector('#modal'),body=document.querySelector('#modalContent');let returnFocus;
 function openDialog(html){returnFocus=document.activeElement;body.innerHTML=html;modal.showModal()}
-document.addEventListener('click',e=>{let b=e.target.closest('[data-project]');if(!b)return;let p=(b.closest("#shorts") ? shortFormReels : b.closest("#featured") ? data.map(p=>p.id==='saas-v1'?{...p,localVideo:'reel-previews/saas-featured-original.mp4'}:p.id==='milad-teaser'?{...p,localVideo:'reel-previews/featured-02-latest.mp4'}:p.id==='simpson-vsl'?{...p,title:'Bagul edit',sub:'Video editing',localVideo:'reel-previews/bagul-edit.mp4'}:p) : data).find(x=>x.id===b.dataset.project);openDialog('<h2>'+p.title+'</h2><p>'+p.sub+'</p>'+(p.localVideo?'<video controls autoplay playsinline preload="metadata" style="width:100%;max-height:70vh;background:#000" src="'+p.localVideo+'"></video>':p.video?'<iframe src="https://www.youtube.com/embed/'+p.video+'" class="'+(p.short?'short-player':'')+'" title="'+p.title+'" referrerpolicy="origin" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><p><a class="pill" href="https://www.youtube.com/watch?v='+p.video+'" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>':'<div class="demo-panel"><span class="number">VIDEO SLOT / PROTOTYPE</span><p>Your finished video will play here. The artwork on this prototype is an illustration, not a frame from your work.</p></div>'))});
-document.querySelector('.close').onclick=()=>modal.close();modal.addEventListener('close',()=>{body.innerHTML='';returnFocus?.focus()});modal.addEventListener('click',e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
+document.addEventListener('click',e=>{let b=e.target.closest('[data-project]');if(!b)return;const clip=b.querySelector('video[data-preview]');if(clip)return playPortfolioVideo(clip.dataset.preview.split('#')[0],clip.poster,b.getAttribute('aria-label'));let p=(b.closest("#shorts") ? shortFormReels : b.closest("#featured") ? data.map(p=>p.id==='saas-v1'?{...p,localVideo:'reel-previews/saas-featured-original.mp4'}:p.id==='milad-teaser'?{...p,localVideo:'reel-previews/featured-02-latest.mp4'}:p.id==='simpson-vsl'?{...p,title:'Bagul edit',sub:'Video editing',localVideo:'reel-previews/bagul-edit.mp4'}:p) : data).find(x=>x.id===b.dataset.project);openDialog('<h2>'+p.title+'</h2><p>'+p.sub+'</p>'+(p.localVideo?'<video controls autoplay playsinline preload="metadata" style="width:100%;max-height:70vh;background:#000" src="'+p.localVideo+'"></video>':p.video?'<iframe src="https://www.youtube.com/embed/'+p.video+'" class="'+(p.short?'short-player':'')+'" title="'+p.title+'" referrerpolicy="origin" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><p><a class="pill" href="https://www.youtube.com/watch?v='+p.video+'" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>':'<div class="demo-panel"><span class="number">VIDEO SLOT / PROTOTYPE</span><p>Your finished video will play here. The artwork on this prototype is an illustration, not a frame from your work.</p></div>'))});
+document.querySelector('.close').onclick=()=>modal.close();modal.addEventListener('close',()=>{if(modal.open)return;body.innerHTML='';returnFocus?.focus()});modal.addEventListener('click',e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 
 
 function loadPreview(video){
@@ -65,23 +65,46 @@ function loadPreview(video){
   video.src=video.dataset.preview;
  }
 }
-const nearPreview=new IntersectionObserver(entries=>{
- for(const entry of entries)if(entry.isIntersecting){
-  loadPreview(entry.target);
-  nearPreview.unobserve(entry.target);
- }
-},{rootMargin:'220px 100px'});
-const visibleProject=new IntersectionObserver(entries=>{
- for(const {target,isIntersecting} of entries){
-  if(isIntersecting){loadPreview(target);target.play().catch(()=>{});}
-  else target.pause();
- }
-});
-document.querySelectorAll('video[data-preview]').forEach(video=>{
- nearPreview.observe(video);
- if(video.closest('.local-project'))visibleProject.observe(video);
-});
+
 const strip=document.querySelector('#shorts');
+
+
+function previewCard(card){
+ const clip=card.querySelector('video[data-preview]');
+ if(!clip||modal.open)return;
+ loadPreview(clip);
+ clip.muted=true;
+ clip.play().catch(()=>{});
+}
+const visibleObserver=new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(isIntersecting)continue;
+  target.querySelector('video').pause()
+ }
+});
+for(const card of document.querySelectorAll('#shorts [data-project],#featured [data-project]')){
+ const clip=card.querySelector('video');
+ if(!clip)continue;
+ clip.poster='posters/'+card.dataset.project+'.jpg';
+ visibleObserver.observe(card);
+ if(card.closest('#featured')){
+  card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')previewCard(card)});
+  card.addEventListener('pointerleave',()=>clip.pause());
+ }
+}
+function playPortfolioVideo(src,poster,title){
+ document.querySelectorAll('video').forEach(v=>v.pause());
+ openDialog('<video controls playsinline style="display:block;width:100%;max-height:72vh;background:black"></video><p role="status">Loading video…</p><a target="_blank" rel="noopener">Open video directly ↗</a>');
+ const player=body.querySelector('video'),status=body.querySelector('p'),link=body.querySelector('a');
+ link.href=src;
+ player.setAttribute('aria-label',title||'Video');
+ if(poster)player.poster=poster;
+ player.onplaying=()=>status.hidden=true;
+ player.onwaiting=()=>{status.hidden=false;status.textContent='Buffering…'};
+ player.onerror=()=>{status.hidden=false;status.textContent='Video unavailable. Try the direct link below.'};
+ player.src=src;
+ player.play().catch(()=>{if(!player.error){status.hidden=false;status.textContent='Press play to start.'}});
+}
 let hoveredShort;
 let previewTimer;
 function stopShortPreview() {
@@ -95,7 +118,7 @@ strip.addEventListener('pointerover', event => {
   stopShortPreview();
   hoveredShort = card; const clip=card.querySelector('video[data-preview]'); if(clip)loadPreview(clip);
   previewTimer = setTimeout(() => {
-    if (card.matches(':hover')) card.querySelector('video')?.play().catch(() => {});
+    if (card.matches(':hover')) previewCard(card);
   }, 180);
 });
 strip.addEventListener('pointerout', event => {
@@ -136,6 +159,7 @@ const originals=Array.from(strip.children);
 const before=document.createDocumentFragment(),after=document.createDocumentFragment();
 originals.forEach(card=>{before.append(card.cloneNode(true));after.append(card.cloneNode(true));});
 strip.prepend(before);strip.append(after);
+strip.querySelectorAll('.short-cover').forEach(c=>visibleObserver.observe(c));
 let cycleWidth=0;
 function measureLoop(){stopStripScroll();cycleWidth=strip.children[originals.length].offsetLeft-strip.children[0].offsetLeft;strip.scrollLeft=cycleWidth;}
 function wrapLoop(){if(!cycleWidth)return;const current=strip.scrollLeft;let shift=0;if(current<cycleWidth*.5)shift=cycleWidth;else if(current>cycleWidth*1.5)shift=-cycleWidth;if(shift){scrollTarget+=shift;strip.scrollLeft=current+shift;if(drag)drag.left+=shift;}}
