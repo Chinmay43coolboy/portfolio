@@ -224,6 +224,21 @@ document.querySelector('#categoryGrid').innerHTML = workCategories.map(category 
   </a>`
 ).join('');
 
+// Project folders are static previews. Playback is only initiated by clicking.
+function folderCard(p,n){
+ const youtube=p.musicYoutubeId||p.hoverYoutube||p.video;
+ if(!youtube&&!p.localVideo)return card(p,n);
+ const vertical=!!p.short;
+ const existingPoster={'vertical-edit-1':'posters/social-short-01.jpg','vertical-edit-2':'posters/fraxxo-talk.jpg','vertical-edit-3':'posters/auction-talk-1.jpg','vertical-edit-4':'posters/ido-reel.jpg'}[p.id]||p.poster;
+ const poster=existingPoster||(youtube?'https://i.ytimg.com/vi/'+youtube+'/'+(p.id==='vertical-edit-5'?'maxresdefault':'hqdefault')+'.jpg':'posters/'+p.id+'.jpg');
+ const layoutClass=youtube?(p.musicYoutube?'music-youtube-preview':(['saas','creator-hover'].includes(p.type)?'motion-hover':'estate-hover')+(vertical?' estate-vertical':'')):(p.id==='vertical-edit-4'?'vertical-local-preview':p.musicPreview?'music-card-preview'+(vertical?' vertical':''):vertical?'vertical':'');
+ const attr=youtube?'data-folder-youtube="'+youtube+'"':'data-folder-local="'+p.localVideo+'"';
+ const fallback=youtube&&!existingPoster&&p.id==='vertical-edit-5'?' data-yt-thumb="'+youtube+'" data-thumb-tier="0"':'';
+ const label='Play '+p.title+(youtube?' on YouTube':'');
+ const overlay=youtube?'<span class="folder-youtube-title">'+p.title+'</span><span class="folder-youtube-label">YouTube</span>':'';
+ return '<article class="card"><button type="button" class="art folder-video '+layoutClass+(youtube?' folder-video-youtube':'')+'" '+attr+' data-folder-portrait="'+vertical+'" aria-label="'+label+'"><img class="folder-thumbnail" src="'+poster+'"'+fallback+' alt="" loading="eager" decoding="async">'+overlay+'<span class="folder-play-icon" aria-hidden="true"></span></button><div class="meta"><div><h3>'+p.title+'</h3><p>'+p.sub+'</p></div><span>'+String(n+1).padStart(2,'0')+'</span></div></article>';
+}
+
 function renderCategoryRoute(){
  const slug=location.hash.startsWith('#work/')?location.hash.slice(6):'';const c=slug==='filmmaking'?{slug:'filmmaking'}:workCategories.find(c=>c.slug===slug);const page=document.querySelector('#categoryPage');
  document.body.classList.toggle('category-route',!!c);page.classList.toggle('hidden',!c);
@@ -256,7 +271,7 @@ function renderCategoryRoute(){
    if(p.id==='visualizer-one')return {...p,musicPreview:'featured-previews/kaam-25.mp4',poster:'posters/music-hybrid.jpg'};
    if(p.id==='visualizer-two')return {...p,musicYoutube:true};
    return p;
- });page.innerHTML='<a class="category-back" href="#library">← Back to collections</a><div class="number">THE WORK / '+c.name.toUpperCase()+'</div><h1>'+c.name+'</h1><p class="category-description">'+c.desc+'</p><div class="category-videos">'+list.map(card).join('')+'</div>';
+ });page.innerHTML='<a class="category-back" href="#library">← Back to collections</a><div class="number">THE WORK / '+c.name.toUpperCase()+'</div><h1>'+c.name+'</h1><p class="category-description">'+c.desc+'</p><div class="category-videos">'+list.map(folderCard).join('')+'</div>';
  if(c.slug==='brand-films'){page.querySelector(':scope > .number')?.remove();}
  if(c.slug==='social-events'){
    page.querySelector(':scope > .number').remove();
@@ -288,64 +303,21 @@ document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)ne
 document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement&&e.target.naturalWidth<300)nextVerticalThumbnail(e.target)},true);
 document.querySelectorAll('img[data-yt-thumb]').forEach(img=>{if(img.complete&&img.naturalWidth<300)nextVerticalThumbnail(img);});
 
-// Cloudinary portrait card uses the same native player as other local media.
+// Local and Cloudinary folder videos use the existing native portfolio player.
 document.addEventListener('click',event=>{
- const card=event.target.closest('#categoryPage [data-local-src]');
+ const card=event.target.closest('#categoryPage [data-folder-local]');
  if(!card)return;
  event.preventDefault();
- playPortfolioVideo(card.dataset.localSrc,card.querySelector('video').poster,card.getAttribute('aria-label'));
+ playPortfolioVideo(card.dataset.folderLocal,card.querySelector('img').currentSrc||card.querySelector('img').src,card.getAttribute('aria-label'));
 });
-// All five Vertical Edits preview silently on hover; click still opens the normal player.
-const verticalPreviewSelector='#categoryPage [data-vertical-youtube], #categoryPage [data-local-hover], #categoryPage .music-youtube-preview, #categoryPage .music-card-preview, #categoryPage [data-category-hover]';
-let activeVerticalPreview=null;
-function stopVerticalPreview(){
- if(!activeVerticalPreview)return;
- activeVerticalPreview.querySelector('iframe[data-vertical-preview]')?.remove();
- activeVerticalPreview.querySelector('video')?.pause();
- activeVerticalPreview=null;
-}
-function startVerticalPreview(card){
- if(activeVerticalPreview===card||modal.open||document.hidden||document.getElementById('videoPlayer')?.hidden===false||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- stopVerticalPreview();
- activeVerticalPreview=card;
- const clip=card.querySelector('video');
- if(clip){clip.muted=true;if(!clip.hasAttribute('src')&&clip.dataset.musicPreview)clip.src=clip.dataset.musicPreview;clip.play().catch(()=>{});return;}
- const id=card.dataset.verticalYoutube||card.dataset.musicYoutube;
- if(!/^[A-Za-z0-9_-]{11}$/.test(id)||!card.clientWidth||!card.clientHeight)return;
- const frame=document.createElement('iframe');
- const width=card.dataset.musicYoutube?640:Math.max(480,card.clientWidth),height=card.dataset.musicYoutube?360:Math.round(width*card.clientHeight/card.clientWidth);
- frame.dataset.verticalPreview='';
- frame.title='Muted preview';
- frame.tabIndex=-1;
- frame.setAttribute('aria-hidden','true');
- frame.allow='autoplay; encrypted-media; picture-in-picture';
- frame.referrerPolicy='strict-origin-when-cross-origin';
- Object.assign(frame.style,{position:'absolute',left:'0',top:'0',width:width+'px',height:height+'px',maxWidth:'none',maxHeight:'none',transformOrigin:'top left',transform:'scale('+card.clientWidth/width+','+card.clientHeight/height+')',pointerEvents:'none',border:'0'});
- frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&controls=0&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin);
- card.append(frame);
-}
-document.addEventListener('pointerover',event=>{
- const card=event.target.closest(verticalPreviewSelector);
- if(card&&event.pointerType!=='touch'&&!card.contains(event.relatedTarget))startVerticalPreview(card);
-});
-document.addEventListener('pointerout',event=>{
- const card=event.target.closest(verticalPreviewSelector);
- if(card===activeVerticalPreview&&card&&!card.contains(event.relatedTarget))stopVerticalPreview();
-});
-document.addEventListener('click',event=>{if(event.target.closest(verticalPreviewSelector))stopVerticalPreview()},true);
-window.addEventListener('hashchange',stopVerticalPreview);
-window.addEventListener('resize',stopVerticalPreview);
-window.addEventListener('blur',stopVerticalPreview);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVerticalPreview()});
-
 // Use one tightly fitted YouTube dialog for landscape and portrait work.
 let musicEmbedResize;
 document.addEventListener('click',event=>{
-  const trigger=event.target.closest('#categoryPage [data-music-youtube], #categoryPage [data-vertical-youtube]');
+  const trigger=event.target.closest('#categoryPage [data-folder-youtube]');
   if(!trigger)return;
   event.preventDefault();
-  const portrait=!!trigger.dataset.verticalYoutube;
-  const id=trigger.dataset.verticalYoutube||trigger.dataset.musicYoutube;
+  const portrait=trigger.dataset.folderPortrait==='true';
+  const id=trigger.dataset.folderYoutube;
   if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;
   const title=trigger.getAttribute('aria-label');
   const ratio=portrait?9/16:16/9;
