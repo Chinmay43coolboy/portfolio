@@ -449,7 +449,7 @@
      All four muted loops play together while the section is visible.
      --------------------------------------------------------------- */
   var FEATURED_PREVIEWS = {
-    "saas-featured-original.mp4": "https://portfolio-media.chinmaydadhich17.workers.dev/preview/onpoint-preview-hd.mp4",
+    "saas-featured-original.mp4": (window.portfolioMediaOrigin || "https://portfolio-media.cappachinu.workers.dev") + "/preview/onpoint-preview-hd.mp4",
     "featured-02-latest.mp4": "featured-previews/featured-02.mp4",
     "bagul-edit.mp4": "featured-previews/bagul.mp4",
     "kaam-25-visualizer.mp4": "featured-previews/kaam-25.mp4"
