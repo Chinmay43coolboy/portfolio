@@ -21,7 +21,8 @@ window.portfolioCloud = {
   "reel-previews/sergio-testimonial.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221436/chinmay-portfolio/sergio-testimonial.mp4",
   "reel-previews/atharvamusic-testimonial-updated.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798221442/chinmay-portfolio/atharvamusic-testimonial-updated.mp4",
   "reel-previews/tanmay-luthia-testimonial.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798225717/tanmay-luthia-testimonial.mp4",
-  "reel-previews/ajit-mahato-testimonial-full.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798225715/ajit-mahato-testimonial-full.mp4"
+  "reel-previews/ajit-mahato-testimonial-full.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798225715/ajit-mahato-testimonial-full.mp4",
+  "reel-previews/varsh-sharma-testimonial.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798313932/chinmay-portfolio/varsh-sharma-testimonial.mp4"
 };
 
 // R2 serves existing MP4 files without any on-demand transformations.
@@ -43,5 +44,6 @@ window.portfolioR2 = {
   "reel-previews/sergio-testimonial.mp4": window.portfolioMediaOrigin + "/original/sergio-testimonial.mp4",
   "reel-previews/atharvamusic-testimonial-updated.mp4": window.portfolioMediaOrigin + "/original/atharvamusic-testimonial-updated.mp4",
   "reel-previews/tanmay-luthia-testimonial.mp4": window.portfolioMediaOrigin + "/original/tanmay-luthia-testimonial.mp4",
-  "reel-previews/ajit-mahato-testimonial-full.mp4": window.portfolioMediaOrigin + "/original/ajit-mahato-testimonial-full.mp4"
+  "reel-previews/ajit-mahato-testimonial-full.mp4": window.portfolioMediaOrigin + "/original/ajit-mahato-testimonial-full.mp4",
+  "reel-previews/varsh-sharma-testimonial.mp4": window.portfolioMediaOrigin + "/original/Varsh%20Sharma.mp4"
 };

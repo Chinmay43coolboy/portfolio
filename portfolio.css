@@ -380,7 +380,7 @@ dialog:has(.bts-expanded)::backdrop{background:#000c;backdrop-filter:blur(8px);a
 .testimonials h2{font-size:clamp(32px,4vw,55px);font-weight:500;letter-spacing:-1.7px;line-height:1.15;margin:0 0 16px}
 .testimonials h2 em{font-family:Georgia,serif;font-weight:400;color:#efd52b}
 .testimonials header p{color:#aaa99f;font-size:14px}
-.testimonial-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1000px;margin-inline:auto;gap:24px;padding:28px 24px 42px;box-sizing:border-box}
+.testimonial-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:1240px;margin-inline:auto;gap:24px;padding:28px 24px 42px;box-sizing:border-box}
 .testimonial-polaroid{position:relative;background:#f3efe5;padding:12px 12px 17px;box-shadow:0 14px 24px #0006;transform:rotate(-3deg);transition:transform .35s,box-shadow .35s;min-width:0}
 .testimonial-polaroid:nth-child(2){transform:translateY(20px) rotate(2deg)}
 .testimonial-polaroid:nth-child(3){transform:rotate(-2deg)}
@@ -1206,3 +1206,6 @@ dialog:has(.bts-expanded)::backdrop{background:#000c;backdrop-filter:blur(8px);a
 }
 
 #modal.music-youtube-modal:not(.youtube-portrait-modal) .close{top:-42px;right:0;width:34px;height:34px}
+
+/* Five testimonials: keep the existing mobile gallery, and a balanced desktop board. */
+@media(min-width:801px) and (max-width:1050px){.testimonial-board{grid-template-columns:repeat(3,minmax(0,1fr));max-width:780px}}
