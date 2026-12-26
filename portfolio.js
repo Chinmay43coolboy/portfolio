@@ -230,10 +230,10 @@ function folderCard(p,n){
  if(!youtube&&!p.localVideo)return card(p,n);
  const vertical=!!p.short;
  const existingPoster={'vertical-edit-1':'posters/social-short-01.jpg','vertical-edit-2':'posters/fraxxo-talk.jpg','vertical-edit-3':'posters/auction-talk-1.jpg','vertical-edit-4':'posters/ido-reel.jpg'}[p.id]||p.poster;
- const poster=existingPoster||(youtube?'https://i.ytimg.com/vi/'+youtube+'/'+(p.id==='vertical-edit-5'?'maxresdefault':'hqdefault')+'.jpg':'posters/'+p.id+'.jpg');
+ const poster=existingPoster||(youtube?'https://i.ytimg.com/vi/'+youtube+'/maxresdefault.jpg':'posters/'+p.id+'.jpg');
  const layoutClass=youtube?(p.musicYoutube?'music-youtube-preview':(['saas','creator-hover'].includes(p.type)?'motion-hover':'estate-hover')+(vertical?' estate-vertical':'')):(p.id==='vertical-edit-4'?'vertical-local-preview':p.musicPreview?'music-card-preview'+(vertical?' vertical':''):vertical?'vertical':'');
  const attr=youtube?'data-folder-youtube="'+youtube+'"':'data-folder-local="'+p.localVideo+'"';
- const fallback=youtube&&!existingPoster&&p.id==='vertical-edit-5'?' data-yt-thumb="'+youtube+'" data-thumb-tier="0"':'';
+ const fallback=youtube&&!existingPoster?' data-yt-thumb="'+youtube+'" data-thumb-tier="0"':'';
  const label='Play '+p.title+(youtube?' on YouTube':'');
  const overlay=youtube?'<span class="folder-youtube-title">'+p.title+'</span><span class="folder-youtube-label">YouTube</span>':'';
  return '<article class="card"><button type="button" class="art folder-video '+layoutClass+(youtube?' folder-video-youtube':'')+'" '+attr+' data-folder-portrait="'+vertical+'" aria-label="'+label+'"><img class="folder-thumbnail" src="'+poster+'"'+fallback+' alt="" loading="eager" decoding="async">'+overlay+'<span class="folder-play-icon" aria-hidden="true"></span></button><div class="meta"><div><h3>'+p.title+'</h3><p>'+p.sub+'</p></div><span>'+String(n+1).padStart(2,'0')+'</span></div></article>';
