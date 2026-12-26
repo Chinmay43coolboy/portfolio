@@ -303,14 +303,47 @@ document.addEventListener('click',event=>{
  event.preventDefault();
  playPortfolioVideo(card.dataset.localSrc,card.querySelector('video').poster,card.getAttribute('aria-label'));
 });
+// All five Vertical Edits preview silently on hover; click still opens the normal player.
+const verticalPreviewSelector='#categoryPage [data-vertical-youtube], #categoryPage [data-local-hover]';
+let activeVerticalPreview=null;
+function stopVerticalPreview(){
+ if(!activeVerticalPreview)return;
+ activeVerticalPreview.querySelector('iframe[data-vertical-preview]')?.remove();
+ activeVerticalPreview.querySelector('video')?.pause();
+ activeVerticalPreview=null;
+}
+function startVerticalPreview(card){
+ if(activeVerticalPreview===card||modal.open||document.hidden||document.getElementById('videoPlayer')?.hidden===false||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ stopVerticalPreview();
+ activeVerticalPreview=card;
+ const clip=card.querySelector('video');
+ if(clip){clip.muted=true;clip.play().catch(()=>{});return;}
+ const id=card.dataset.verticalYoutube;
+ if(!/^[A-Za-z0-9_-]{11}$/.test(id)||!card.clientWidth||!card.clientHeight)return;
+ const frame=document.createElement('iframe');
+ const width=Math.max(480,card.clientWidth),height=Math.round(width*card.clientHeight/card.clientWidth);
+ frame.dataset.verticalPreview='';
+ frame.title='Muted preview';
+ frame.tabIndex=-1;
+ frame.setAttribute('aria-hidden','true');
+ frame.allow='autoplay; encrypted-media; picture-in-picture';
+ frame.referrerPolicy='strict-origin-when-cross-origin';
+ Object.assign(frame.style,{position:'absolute',left:'0',top:'0',width:width+'px',height:height+'px',maxWidth:'none',maxHeight:'none',transformOrigin:'top left',transform:'scale('+card.clientWidth/width+','+card.clientHeight/height+')',pointerEvents:'none',border:'0'});
+ frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&controls=0&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin);
+ card.append(frame);
+}
 document.addEventListener('pointerover',event=>{
- const card=event.target.closest('#categoryPage [data-local-hover]');
- if(card&&!card.contains(event.relatedTarget)&&!modal.open&&document.getElementById('videoPlayer')?.hidden!==false&&!matchMedia('(prefers-reduced-motion: reduce)').matches)card.querySelector('video').play().catch(()=>{});
+ const card=event.target.closest(verticalPreviewSelector);
+ if(card&&event.pointerType!=='touch'&&!card.contains(event.relatedTarget))startVerticalPreview(card);
 });
 document.addEventListener('pointerout',event=>{
- const card=event.target.closest('#categoryPage [data-local-hover]');
- if(card&&!card.contains(event.relatedTarget))card.querySelector('video').pause();
+ const card=event.target.closest(verticalPreviewSelector);
+ if(card===activeVerticalPreview&&card&&!card.contains(event.relatedTarget))stopVerticalPreview();
 });
+document.addEventListener('click',event=>{if(event.target.closest(verticalPreviewSelector))stopVerticalPreview()},true);
+window.addEventListener('hashchange',stopVerticalPreview);
+window.addEventListener('resize',stopVerticalPreview);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVerticalPreview()});
 
 // Use one tightly fitted YouTube dialog for landscape and portrait work.
 let musicEmbedResize;
