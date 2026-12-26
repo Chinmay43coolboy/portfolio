@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var hosts = document.querySelectorAll("#showreelCanvas, #tseries .release-player");
+  var near = new WeakSet();
   function fit(host) {
     var frame = host.querySelector("iframe");
     if (!frame) return;
@@ -18,7 +19,7 @@
     host.style.setProperty("--yt-scale-y", String(h / height));
     if (frame.getAttribute("width") !== String(width)) frame.setAttribute("width", width);
     if (frame.getAttribute("height") !== String(height)) frame.setAttribute("height", height);
-    if (frame.dataset.youtubeSrc && !frame.getAttribute("src")) {
+    if (frame.dataset.youtubeSrc && !frame.getAttribute("src") && near.has(host)) {
       frame.setAttribute("src", frame.dataset.youtubeSrc);
       if (window.YT && window.YT.Player && typeof window.inspectYouTube === "function") {
         window.inspectYouTube();
@@ -35,5 +36,16 @@
   window.addEventListener("resize", fitAll);
   window.addEventListener("hashchange", function () { requestAnimationFrame(fitAll); });
   window.addEventListener("pageshow", fitAll);
+  if ("IntersectionObserver" in window) {
+    var loadObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (!entry.isIntersecting) return;
+        near.add(entry.target);
+        fit(entry.target);
+        loadObserver.unobserve(entry.target);
+      });
+    }, {rootMargin:"240px 0px",threshold:0});
+    hosts.forEach(function(host){loadObserver.observe(host);});
+  } else { hosts.forEach(function(host){near.add(host);}); }
   fitAll();
 })();

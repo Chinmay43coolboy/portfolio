@@ -1,5 +1,5 @@
 /*
- * video-player.js — unified video player + featured simultaneous previews.
+ * video-player.js - unified video player + featured simultaneous previews.
  *
  * Replaces cinema.js. Design goals:
  *  - Plain fixed overlay (no <dialog>, no :has(), no top-layer quirks), so the
@@ -437,20 +437,7 @@
     var v = card.querySelector("video[data-preview]");
     return v ? v.dataset.preview.split("#")[0] : "";
   }
-  document.addEventListener("pointerover", function (e) {
-    var card = e.target.closest && e.target.closest("[data-project],.testimonial-photo");
-    if (!card || (e.relatedTarget && card.contains(e.relatedTarget))) return;
-    clearTimeout(prewarmTimer);
-    var src = srcFromCard(card);
-    prewarmTimer = setTimeout(function () { prewarm(src); }, 250);
-  });
-  document.addEventListener("pointerdown", function (e) {
-    /* Touch/pen only: mouse users already get the hover-dwell prewarm,
-       and a mouse press often means "start dragging the carousel". */
-    if (e.pointerType === "mouse") return;
-    var card = e.target.closest && e.target.closest("[data-project],.testimonial-photo");
-    if (card) prewarm(srcFromCard(card));
-  });
+  // Full videos are fetched only by the explicit play action.
 
   /* Global used by portfolio.js / mobile-reels.js / timeline.js click handlers. */
   window.playPortfolioVideo = function (src, poster, title) {
@@ -530,7 +517,7 @@
           syncPreview(st);
         }
       });
-    }, { rootMargin: "400px 0px 400px 0px", threshold: 0 });
+    }, { rootMargin: "180px 0px 180px 0px", threshold: 0 });
     var visibleObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var st = previewStates.find(function (s) { return s.v === entry.target; });
@@ -562,14 +549,14 @@
       var id = card.dataset && card.dataset.project;
       if (!v || !id) return;
       var poster = "posters/" + id + ".jpg";
-      if (!v.poster) v.poster = poster;
+      if (!v.dataset.poster) v.dataset.poster = window.portfolioOptimizedImageUrl ? window.portfolioOptimizedImageUrl(poster) : poster;
       var img = new Image();
       img.className = "still";
       img.alt = "";
       img.loading = "lazy";
       img.decoding = "async";
       img.onerror = function () { img.remove(); };
-      img.src = poster;
+      if (window.setPortfolioOptimizedImage) window.setPortfolioOptimizedImage(img,poster,"(max-width: 700px) 48vw, 50vw"); else img.src = poster;
       card.prepend(img);
     });
   }
