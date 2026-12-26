@@ -34,7 +34,13 @@
  #categoryPage .film-selection .portrait-film .folder-youtube-title{font-size:10px;left:6px;right:6px;top:8px}
  #categoryPage .film-selection .portrait-film .folder-youtube-label{font-size:10px;right:6px;bottom:8px}
 }
-</style></head>
+</style><style id="testimonial-play-badge">
+/* Keep the whole photograph clickable; a compact overlay signals video playback. */
+#testimonials .testimonial-photo .testimonial-play::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(32px,4vw,42px);aspect-ratio:1;border:1px solid rgba(255,255,255,.72);border-radius:50%;background:rgba(12,12,12,.66);box-shadow:0 2px 10px rgba(0,0,0,.18);pointer-events:none;transition:background .15s ease}
+#testimonials .testimonial-photo .testimonial-play::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid #fff;pointer-events:none}
+#testimonials .testimonial-photo .testimonial-play:hover::before,#testimonials .testimonial-photo .testimonial-play:focus-visible::before{background:rgba(12,12,12,.88)}
+</style>
+</head>
 <body>
 <div class="proto">INTERACTIVE PROTOTYPE · Illustrative artwork stands in for your videos. Showreel and Marathon film are linked.</div><div class="wrap">
 <nav>
