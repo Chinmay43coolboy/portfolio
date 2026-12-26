@@ -1224,3 +1224,8 @@ dialog:has(.bts-expanded)::backdrop{background:#000c;backdrop-filter:blur(8px);a
   .intro-headline h1{font-size:clamp(26px,7.7vw,42px);letter-spacing:-.045em;line-height:1.14}
   .intro-headline .intro-subtitle{font-size:14px;line-height:1.65;margin-top:18px;max-width:300px}
 }
+
+/* Minimal header: keep the contact action beside the wordmark on every screen. */
+.wrap > nav{border-bottom:0;flex-wrap:nowrap;gap:16px}
+.wrap > nav .navlinks{width:auto;flex:0 0 auto;justify-content:flex-end;white-space:nowrap}
+@media(max-width:800px){.wrap > nav{height:72px;padding-block:12px}.wrap > nav .logo small{display:none}.wrap > nav .navlinks{font-size:13px}}
