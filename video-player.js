@@ -13,7 +13,7 @@
  *  - Intent pre-warming: hovering/finger-down on a card starts
  *    downloading that video's primary source before the click lands.
  *  - Strict fallback chain per video:
- *      Cloudinary (capped/q_auto:best) -> Cloudinary (original) -> light/<file> -> local file
+ *      R2 original -> light/<file> -> Cloudinary original fallback -> local file
  *    Advances on a real playback error or on a genuine stall (no progress
  *    for 10s while trying to play). Never swaps source while the user paused.
  *  - Only one audible video at a time; closing pauses + unloads immediately.
@@ -71,8 +71,9 @@
     var map = window.portfolioCloud || {};
     return map[src] || map[cleanSrc(src)] || (cleanSrc(src)==="assets/tu-hi-meri-shab-hai.mp4" ? map["reel-previews/tu-hi-meri-shab-hai-small.mp4"] : null) || null;
   }
-  function cloudTransformed(url, portrait) {
-    return url.replace("/video/upload/", "/video/upload/" + (portrait ? "w_1080" : "w_1920") + ",q_auto/");
+  function r2For(src) {
+    var map = window.portfolioR2 || {};
+    return map[src] || map[cleanSrc(src)] || (cleanSrc(src)==="assets/tu-hi-meri-shab-hai.mp4" ? map["reel-previews/tu-hi-meri-shab-hai-small.mp4"] : null) || null;
   }
   function cloudPoster(url) {
     return url.replace("/video/upload/", "/video/upload/so_0/").replace(/\.mp4$/i, ".jpg");
@@ -226,22 +227,21 @@
       if (url && !seen.has(url)) { seen.add(url); out.push(url); }
     }
     var cloud = cloudFor(src) || cloudFor(clean);
+    var r2 = r2For(src) || r2For(clean);
+    push(r2);
     if (file === "tu-hi-meri-shab-hai.mp4") {
       push(clean);
       push(cloud);
       return out;
     }
     if (file === "kaam-25-visualizer.mp4") {
-      push(cloud);
       push("light/" + file);
+      push(cloud);
       push(clean);
       return out;
     }
-    if (cloud) {
-      push(cloudTransformed(cloud, portrait));
-      push(cloud);
-    }
     if (LIGHT_FILES.has(file)) push("light/" + file);
+    push(cloud);
     push(clean);
     return out;
   }
@@ -340,7 +340,7 @@
     video.setAttribute("aria-label", title || "Video");
 
     var cloud = cloudFor(src) || cloudFor(cleanSrc(src));
-    var posterUrl = poster || (cloud ? cloudPoster(cloud) : "");
+    var posterUrl = poster || (!r2For(src) && cloud ? cloudPoster(cloud) : "");
     video.poster = posterUrl;
     /* Sharp poster backdrop behind the (still transparent) video, so the
        wait for a full-quality buffer never shows a soft first frame. */
@@ -449,7 +449,7 @@
      All four muted loops play together while the section is visible.
      --------------------------------------------------------------- */
   var FEATURED_PREVIEWS = {
-    "saas-featured-original.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798281406/chinmay-portfolio/onpoint-preview-hd.mp4",
+    "saas-featured-original.mp4": "https://portfolio-media.chinmaydadhich17.workers.dev/preview/onpoint-preview-hd.mp4",
     "featured-02-latest.mp4": "featured-previews/featured-02.mp4",
     "bagul-edit.mp4": "featured-previews/bagul.mp4",
     "kaam-25-visualizer.mp4": "featured-previews/kaam-25.mp4"

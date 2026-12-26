@@ -38,7 +38,7 @@ function artwork(p){
  if(p.musicYoutube)return '<a class="art music-youtube-preview" data-music-youtube="'+p.video+'" href="https://www.youtube.com/watch?v='+p.video+'" target="_blank" rel="noopener" aria-label="Watch '+p.title+' on YouTube"><img class="music-poster" src="https://i.ytimg.com/vi/'+p.video+'/hqdefault.jpg" alt="" loading="lazy"></a>';
  if(p.categoryPreview)return '<button type="button" class="art" data-category-hover data-project="'+p.id+'" aria-label="Play '+p.title+'"><video muted loop playsinline preload="none" poster="'+p.poster+'" data-music-preview="'+p.categoryPreview+'" data-preview="'+p.localVideo+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" aria-hidden="true"></video></button>';
  if(p.id==='vertical-edit-4'&&p.localVideo){
-  const source=window.portfolioCloud[p.localVideo];
+  const source=window.portfolioR2?.[p.localVideo] || window.portfolioCloud[p.localVideo];
   const poster='posters/ido-reel.jpg';
   return '<button type="button" class="art vertical-local-preview" data-local-hover data-local-src="'+p.localVideo+'" aria-label="Play Ido Lederman"><video src="'+source+'" poster="'+poster+'" muted loop playsinline preload="none"></video></button>';
  }
