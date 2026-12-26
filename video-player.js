@@ -462,7 +462,7 @@
      All four muted loops play together while the section is visible.
      --------------------------------------------------------------- */
   var FEATURED_PREVIEWS = {
-    "saas-featured-original.mp4": "featured-previews/saas-featured.mp4",
+    "saas-featured-original.mp4": "https://res.cloudinary.com/rolvqf5u/video/upload/v1798281406/chinmay-portfolio/onpoint-preview-hd.mp4",
     "featured-02-latest.mp4": "featured-previews/featured-02.mp4",
     "bagul-edit.mp4": "featured-previews/bagul.mp4",
     "kaam-25-visualizer.mp4": "featured-previews/kaam-25.mp4"
@@ -507,6 +507,14 @@
       v.setAttribute("playsinline", "");
       v.loop = true;
       var st = { v: v, src: previewSrc, loaded: false, visible: false };
+      if (fileOf(v.dataset.preview) === "saas-featured-original.mp4") {
+        v.addEventListener("error", function () {
+          if (st.src === "featured-previews/saas-featured.mp4") return;
+          st.src = "featured-previews/saas-featured.mp4";
+          v.src = st.src;
+          syncPreview(st);
+        }, { once: true });
+      }
       previewStates.push(st);
     });
     if (!previewStates.length) return;
