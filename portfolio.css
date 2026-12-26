@@ -1209,3 +1209,11 @@ dialog:has(.bts-expanded)::backdrop{background:#000c;backdrop-filter:blur(8px);a
 
 /* Five testimonials: keep the existing mobile gallery, and a balanced desktop board. */
 @media(min-width:801px) and (max-width:1050px){.testimonial-board{grid-template-columns:repeat(3,minmax(0,1fr));max-width:780px}}
+
+/* Opening positioning — lightweight, centered, and responsive. */
+.intro-headline{text-align:center;padding:clamp(46px,5.5vw,78px) 12px clamp(30px,4vw,52px);margin:0 auto;max-width:1120px}
+.intro-headline .intro-role{margin:0 0 17px;font-size:clamp(10px,1.1vw,12px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#b4b3ab}
+.intro-headline h1{font-family:'Space Grotesk','DM Sans',sans-serif;font-size:clamp(35px,5.7vw,78px);font-weight:600;letter-spacing:-.055em;line-height:1.05;margin:0 auto;max-width:1070px;color:#f2f1ed;text-wrap:balance}
+.intro-headline h1 span{display:block;color:#efd52b}
+.intro-headline .intro-subtitle{font-size:clamp(14px,1.65vw,19px);line-height:1.5;max-width:690px;color:#c0bfb9;margin:20px auto 0;text-wrap:balance}
+@media(max-width:600px){.intro-headline{padding:38px 4px 26px}.intro-headline .intro-role{margin-bottom:12px}.intro-headline h1{font-size:clamp(29px,8.2vw,42px);letter-spacing:-.045em}.intro-headline .intro-subtitle{font-size:14px;line-height:1.55;margin-top:14px;max-width:340px}}
