@@ -1,5 +1,5 @@
 /*
- * video-player.js - unified video player + featured simultaneous previews.
+ * video-player.js — unified video player + featured simultaneous previews.
  *
  * Replaces cinema.js. Design goals:
  *  - Plain fixed overlay (no <dialog>, no :has(), no top-layer quirks), so the
@@ -569,3 +569,4 @@
       .observe(categoryPage, { childList: true, subtree: true });
   }
 })();
+

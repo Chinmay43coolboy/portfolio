@@ -7,30 +7,30 @@ window.portfolioOptimizedImageUrl=optimizedImageUrl;
 window.setPortfolioOptimizedImage=setOptimizedImage;
 document.querySelector("#shortPrev").onclick=()=>document.querySelector("#shorts").scrollBy({left:-340,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});document.querySelector("#shortNext").onclick=()=>document.querySelector("#shorts").scrollBy({left:340,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});const groups=['All work','Brands & Marketing','Creators & Podcasts','Motion & SaaS','Music & Visualizers'];
 const data=[
-{id:'saas-v1',title:'OnPoint Saas',sub:'SaaS animation � Motion design',type:'saas',cat:[3],featured:true,localVideo:'assets/saas-animation-v1.mp4'},
-{id:'saas-youtube-02',title:'Dr Jesse Morse Saas',sub:'SaaS animation � Motion design',type:'saas',cat:[3],hoverYoutube:'0VL_YG5kuhc'},
-{id:'motion-youtube-vertical',title:'Peptavo Short',sub:'Motion graphics � Vertical',type:'saas',cat:[3],short:true,hoverYoutube:'ByjVlNVYPuY'},
-{id:'milad-teaser',title:'Milad / Teaser',sub:'Teaser � Video editing',type:'podcast',cat:[2],featured:true,localVideo:'assets/milad-teaser.mp4'},
-{id:'simpson-vsl',title:'Simpson / VSL',sub:'Sales video � Editing',type:'talk',cat:[1],featured:true,localVideo:'assets/simpson-vsl.mp4'},
+{id:'saas-v1',title:'OnPoint Saas',sub:'SaaS animation · Motion design',type:'saas',cat:[3],featured:true,localVideo:'assets/saas-animation-v1.mp4'},
+{id:'saas-youtube-02',title:'Dr Jesse Morse Saas',sub:'SaaS animation · Motion design',type:'saas',cat:[3],hoverYoutube:'0VL_YG5kuhc'},
+{id:'motion-youtube-vertical',title:'Peptavo Short',sub:'Motion graphics · Vertical',type:'saas',cat:[3],short:true,hoverYoutube:'ByjVlNVYPuY'},
+{id:'milad-teaser',title:'Milad / Teaser',sub:'Teaser · Video editing',type:'podcast',cat:[2],featured:true,localVideo:'assets/milad-teaser.mp4'},
+{id:'simpson-vsl',title:'Simpson / VSL',sub:'Sales video · Editing',type:'talk',cat:[1],featured:true,localVideo:'assets/simpson-vsl.mp4'},
 {id:'music-hybrid',title:'Kaam 25 / Martin Madarazo',sub:'Music visualizer',type:'music',cat:[4],featured:true,localVideo:'assets/kaam-25-visualizer.mp4'},
-{id:'social-short-01',localVideo:'assets/the-call.mp4',title:'The Call / Crystal Vlog',sub:'Part 1 � The Insensibles',type:'social',cat:[],short:true},
-{id:'fraxxo-talk',title:'Fraxxo',sub:'Talking head � Vertical',type:'talk',cat:[2],short:true,localVideo:'assets/fraxxo-talking-head.mp4'},
-{id:'auction-talk-1',title:'Auction Reel 1',sub:'Talking head � Vertical',type:'talk',cat:[],short:true,localVideo:'assets/auction-reel-1.mp4'},
-{id:'property-lodha',title:'Lodha',sub:'Real estate � Vertical',type:'estate',cat:[],short:true,localVideo:'assets/lodha-captioned.mp4'},
-{id:'ad-3b',title:'Ad 3 (B)',sub:'Social ad � Vertical',type:'social',cat:[],short:true,localVideo:'assets/ad-3b.mp4'},
-{id:'social-ad',title:'Social Ad',sub:'Social ad � Vertical',type:'social',cat:[],short:true,localVideo:'assets/social-ad.mp4'},
-{id:'soft-drink-motion',title:'Coco Cola Documentary',sub:'Motion graphics � Vertical',type:'saas',cat:[3],short:true,hoverYoutube:'QCy5ggNvnqA'},
-{id:'almost-human',title:'Almost Human',sub:'Short-form edit � Vertical',type:'social',cat:[],short:true,localVideo:'assets/almost-human.mp4'},
-{id:'tu-hi-meri-shab-hai',title:'Tu Hi Meri Shab Hai',sub:'Music edit � Vertical',type:'music',cat:[4],short:true,localVideo:'assets/tu-hi-meri-shab-hai.mp4'},
-{id:'short-extra-4',title:'Social edit / 02',sub:'Instagram edit � Vertical',type:'music',cat:[2],short:true},
-{id:'short-extra-5',title:'Maps / vertical',sub:'Map animation � Vertical',type:'motion',cat:[3],short:true},
-{id:'short-extra-6',title:'Social edit / 03',sub:'Short-form video � Vertical',type:'estate',cat:[2],short:true},
-{id:'marathon',title:'Marathon Realty / Nirvana Collection',sub:'Brand & real estate film � 13:22',type:'estate',cat:[1],video:'-0jir3dFFWI'},
+{id:'social-short-01',localVideo:'assets/the-call.mp4',title:'The Call / Crystal Vlog',sub:'Part 1 · The Insensibles',type:'social',cat:[],short:true},
+{id:'fraxxo-talk',title:'Fraxxo',sub:'Talking head · Vertical',type:'talk',cat:[2],short:true,localVideo:'assets/fraxxo-talking-head.mp4'},
+{id:'auction-talk-1',title:'Auction Reel 1',sub:'Talking head · Vertical',type:'talk',cat:[],short:true,localVideo:'assets/auction-reel-1.mp4'},
+{id:'property-lodha',title:'Lodha',sub:'Real estate · Vertical',type:'estate',cat:[],short:true,localVideo:'assets/lodha-captioned.mp4'},
+{id:'ad-3b',title:'Ad 3 (B)',sub:'Social ad · Vertical',type:'social',cat:[],short:true,localVideo:'assets/ad-3b.mp4'},
+{id:'social-ad',title:'Social Ad',sub:'Social ad · Vertical',type:'social',cat:[],short:true,localVideo:'assets/social-ad.mp4'},
+{id:'soft-drink-motion',title:'Coco Cola Documentary',sub:'Motion graphics · Vertical',type:'saas',cat:[3],short:true,hoverYoutube:'QCy5ggNvnqA'},
+{id:'almost-human',title:'Almost Human',sub:'Short-form edit · Vertical',type:'social',cat:[],short:true,localVideo:'assets/almost-human.mp4'},
+{id:'tu-hi-meri-shab-hai',title:'Tu Hi Meri Shab Hai',sub:'Music edit · Vertical',type:'music',cat:[4],short:true,localVideo:'assets/tu-hi-meri-shab-hai.mp4'},
+{id:'short-extra-4',title:'Social edit / 02',sub:'Instagram edit · Vertical',type:'music',cat:[2],short:true},
+{id:'short-extra-5',title:'Maps / vertical',sub:'Map animation · Vertical',type:'motion',cat:[3],short:true},
+{id:'short-extra-6',title:'Social edit / 03',sub:'Short-form video · Vertical',type:'estate',cat:[2],short:true},
+{id:'marathon',title:'Marathon Realty / Nirvana Collection',sub:'Brand & real estate film · 13:22',type:'estate',cat:[1],video:'-0jir3dFFWI'},
 {id:'brand-two',title:'Brand film / 02',sub:'Commercial storytelling',type:'estate',cat:[1]},
 {id:'saas-two',title:'SaaS / animation 02',sub:'Product animation',type:'saas',cat:[3]},
 {id:'map',title:'Maps / a sense of place',sub:'Map animation',type:'motion alt',cat:[3]},
-{id:'vsl',title:'VSL / from interest to action',sub:'Sales video � Editing',type:'talk',cat:[1]},
-{id:'event',title:'Events / the highlights',sub:'Event editing � Collection',type:'podcast',cat:[1]},
+{id:'vsl',title:'VSL / from interest to action',sub:'Sales video · Editing',type:'talk',cat:[1]},
+{id:'event',title:'Events / the highlights',sub:'Event editing · Collection',type:'podcast',cat:[1]},
 {id:'visualizer-one',title:'Kaam 25 / Martin Madarazo',sub:'Music visualizer',type:'music',cat:[4],localVideo:'assets/kaam-25-visualizer.mp4'},
 {id:'visualizer-two',title:'Visualizer / 02',sub:'Music visuals',type:'music',cat:[4],video:'HYcs6fAq4vg'}];
 function artwork(p){
@@ -50,9 +50,9 @@ function artwork(p){
  }
  if(p.hoverYoutube)return '<a class="art '+(['saas','creator-hover'].includes(p.type)?'motion-hover':'estate-hover')+' '+(p.short?'estate-vertical':'')+'" href="https://www.youtube.com/watch?v='+p.hoverYoutube+'" target="_blank" rel="noopener" data-youtube-hover="'+p.hoverYoutube+'" aria-label="Watch '+p.title+' on YouTube"><img src="https://i.ytimg.com/vi/'+p.hoverYoutube+'/hqdefault.jpg" alt="'+p.title+'" loading="lazy"></a>';
 
- if(p.externalUrl)return '<a class="art" href="'+p.externalUrl+'" target="_blank" rel="noopener" aria-label="Watch ISHAREY on YouTube"><img src="https://i.ytimg.com/vi/5S7Wy1Gt-Jc/hqdefault.jpg" alt="ISHAREY - AtharvaMusic, T-Series" style="width:100%;height:100%;object-fit:cover"></a>';
+ if(p.externalUrl)return '<a class="art" href="'+p.externalUrl+'" target="_blank" rel="noopener" aria-label="Watch ISHAREY on YouTube"><img src="https://i.ytimg.com/vi/5S7Wy1Gt-Jc/hqdefault.jpg" alt="ISHAREY — AtharvaMusic, T-Series" style="width:100%;height:100%;object-fit:cover"></a>';
  if(p.video)return '<div class="art remote-project" aria-label="'+p.title+'"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none" src="https://www.youtube.com/embed/'+p.video+'?autoplay=1&mute=1&loop=1&playlist='+p.video+'&controls=0&playsinline=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + '" title="'+p.title+'" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="origin"></iframe><span class="asset-label">MUSIC VISUALIZER</span></div>';
- if(p.short && p.localVideo) return '<button class="art vertical short-cover" data-project="'+p.id+'" aria-label="Play '+p.title+'"><video muted playsinline loop preload="none" data-preview="'+p.localVideo+'#t=0.1"></video></button>';if(p.localVideo)return '<button class="art local-project" data-project="'+p.id+'" aria-label="Play '+p.title+'"><video data-preview="'+p.localVideo+'#t=1" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="asset-label">SELECTED WORK</span></button>';let inner='';if(p.type==='estate')inner='<div class="buildings"><i></i><i></i><i></i></div>';if(p.type==='saas')inner='<div class="ui"><b>A clearer workflow.</b><div class="bars"><i></i><i></i><i></i><i></i></div></div>';if(p.type==='podcast')inner='<div class="wave">'+Array.from({length:35},(_,i)=>'<i style="--h:'+((i*17%55)+8)+'px"></i>').join('')+'</div><div class="mic"></div>';if(p.type==='music')inner='<div class="orb"></div>';if(p.type==='talk')inner='<div class="portrait"></div><div class="caption">Make every word count.</div>';let title=p.type.startsWith('motion')?'MAKE<br>IT <b>MOVE.</b>':p.type==='estate'?'A different<br>perspective.':p.type==='saas'?'Complex  clear.':p.type==='podcast'?'Worth a listen.':'Sound. Into sight.';return '<button class="art '+p.type+(p.short?' vertical':'')+'" data-project="'+p.id+'" aria-label="Open '+p.title+'"><span class="asset-label">'+(p.video?'REAL PROJECT � WATCH FILM':'ILLUSTRATIVE VIDEO PLACEHOLDER')+'</span>'+inner+'<span class="art-title">'+title+'</span></button>'}
+ if(p.short && p.localVideo) return '<button class="art vertical short-cover" data-project="'+p.id+'" aria-label="Play '+p.title+'"><video muted playsinline loop preload="none" data-preview="'+p.localVideo+'#t=0.1"></video></button>';if(p.localVideo)return '<button class="art local-project" data-project="'+p.id+'" aria-label="Play '+p.title+'"><video data-preview="'+p.localVideo+'#t=1" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="asset-label">SELECTED WORK</span></button>';let inner='';if(p.type==='estate')inner='<div class="buildings"><i></i><i></i><i></i></div>';if(p.type==='saas')inner='<div class="ui"><b>A clearer workflow.</b><div class="bars"><i></i><i></i><i></i><i></i></div></div>';if(p.type==='podcast')inner='<div class="wave">'+Array.from({length:35},(_,i)=>'<i style="--h:'+((i*17%55)+8)+'px"></i>').join('')+'</div><div class="mic"></div>';if(p.type==='music')inner='<div class="orb"></div>';if(p.type==='talk')inner='<div class="portrait"></div><div class="caption">Make every word count.</div>';let title=p.type.startsWith('motion')?'MAKE<br>IT <b>MOVE.</b>':p.type==='estate'?'A different<br>perspective.':p.type==='saas'?'Complex → clear.':p.type==='podcast'?'Worth a listen.':'Sound. Into sight.';return '<button class="art '+p.type+(p.short?' vertical':'')+'" data-project="'+p.id+'" aria-label="Open '+p.title+'"><span class="asset-label">'+(p.video?'REAL PROJECT · WATCH FILM':'ILLUSTRATIVE VIDEO PLACEHOLDER')+'</span>'+inner+'<span class="art-title">'+title+'</span></button>'}
 function card(p,n){return '<article class="card">'+artwork(p)+'<div class="meta"><div><h3>'+p.title+'</h3><p>'+p.sub+'</p></div><span>'+String(n+1).padStart(2,'0')+'</span></div></article>'}
 document.querySelector('#featured').innerHTML=data.filter(p=>p.featured).map(p=>p.id==='saas-v1'?{...p,localVideo:'reel-previews/saas-featured-original.mp4'}:p.id==='milad-teaser'?{...p,localVideo:'reel-previews/featured-02-latest.mp4'}:p.id==='simpson-vsl'?{...p,title:'Bagul edit',sub:'Video editing',localVideo:'reel-previews/bagul-edit.mp4'}:p).map(card).join('');const shortFormReels = data.filter(p => p.short && p.id !== 'motion-youtube-vertical').slice(0, 9)
   .map(p => {
@@ -71,7 +71,7 @@ document.querySelector('#shorts').innerHTML = shortFormReels.map(card).join('');
 
 const modal=document.querySelector('#modal'),body=document.querySelector('#modalContent');let returnFocus;
 function openDialog(html){returnFocus=document.activeElement;body.innerHTML=html;modal.showModal()}
-document.addEventListener('click',e=>{let b=e.target.closest('[data-project]');if(!b)return;const clip=b.querySelector('video[data-preview]');if(clip)return playPortfolioVideo(clip.dataset.preview.split('#')[0],clip.dataset.poster||clip.poster,b.getAttribute('aria-label'));let p=(b.closest("#shorts") ? shortFormReels : b.closest("#featured") ? data.map(p=>p.id==='saas-v1'?{...p,localVideo:'reel-previews/saas-featured-original.mp4'}:p.id==='milad-teaser'?{...p,localVideo:'reel-previews/featured-02-latest.mp4'}:p.id==='simpson-vsl'?{...p,title:'Bagul edit',sub:'Video editing',localVideo:'reel-previews/bagul-edit.mp4'}:p) : data).find(x=>x.id===b.dataset.project);openDialog('<h2>'+p.title+'</h2><p>'+p.sub+'</p>'+(p.localVideo?'<video controls autoplay playsinline preload="metadata" style="width:100%;max-height:70vh;background:#000" src="'+p.localVideo+'"></video>':p.video?'<iframe src="https://www.youtube.com/embed/'+p.video+'" class="'+(p.short?'short-player':'')+'" title="'+p.title+'" referrerpolicy="origin" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><p><a class="pill" href="https://www.youtube.com/watch?v='+p.video+'" target="_blank" rel="noopener">Watch on YouTube ?</a></p>':'<div class="demo-panel"><span class="number">VIDEO SLOT / PROTOTYPE</span><p>Your finished video will play here. The artwork on this prototype is an illustration, not a frame from your work.</p></div>'))});
+document.addEventListener('click',e=>{let b=e.target.closest('[data-project]');if(!b)return;const clip=b.querySelector('video[data-preview]');if(clip)return playPortfolioVideo(clip.dataset.preview.split('#')[0],clip.dataset.poster||clip.poster,b.getAttribute('aria-label'));let p=(b.closest("#shorts") ? shortFormReels : b.closest("#featured") ? data.map(p=>p.id==='saas-v1'?{...p,localVideo:'reel-previews/saas-featured-original.mp4'}:p.id==='milad-teaser'?{...p,localVideo:'reel-previews/featured-02-latest.mp4'}:p.id==='simpson-vsl'?{...p,title:'Bagul edit',sub:'Video editing',localVideo:'reel-previews/bagul-edit.mp4'}:p) : data).find(x=>x.id===b.dataset.project);openDialog('<h2>'+p.title+'</h2><p>'+p.sub+'</p>'+(p.localVideo?'<video controls autoplay playsinline preload="metadata" style="width:100%;max-height:70vh;background:#000" src="'+p.localVideo+'"></video>':p.video?'<iframe src="https://www.youtube.com/embed/'+p.video+'" class="'+(p.short?'short-player':'')+'" title="'+p.title+'" referrerpolicy="origin" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><p><a class="pill" href="https://www.youtube.com/watch?v='+p.video+'" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>':'<div class="demo-panel"><span class="number">VIDEO SLOT / PROTOTYPE</span><p>Your finished video will play here. The artwork on this prototype is an illustration, not a frame from your work.</p></div>'))});
 document.querySelector('.close').onclick=()=>modal.close();modal.addEventListener('close',()=>{if(modal.open)return;body.innerHTML='';returnFocus?.focus()});modal.addEventListener('click',e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 
 
@@ -251,7 +251,7 @@ function folderCard(p,n){
 function renderCategoryRoute(){
  const slug=location.hash.startsWith('#work/')?location.hash.slice(6):'';const c=slug==='filmmaking'?{slug:'filmmaking'}:workCategories.find(c=>c.slug===slug);const page=document.querySelector('#categoryPage');
  document.body.classList.toggle('category-route',!!c);page.classList.toggle('hidden',!c);
- if(!c){page.innerHTML='';document.title='Chinmay - Editing in every dimension';requestAnimationFrame(()=>{const target=document.getElementById(location.hash.slice(1));if(target)target.scrollIntoView({behavior:'instant'});});return;}
+ if(!c){page.innerHTML='';document.title='Chinmay — Editing in every dimension';requestAnimationFrame(()=>{const target=document.getElementById(location.hash.slice(1));if(target)target.scrollIntoView({behavior:'instant'});});return;}
  if(c.slug==='filmmaking'){
  page.className='category-page filmmaker-page';
  const films = [
@@ -261,8 +261,8 @@ function renderCategoryRoute(){
  {id:'pGUnDYfSV6Y',title:'Home Tour',vertical:true},
  {id:'rJ-fBbfdz-k',title:'Havanya Ad',vertical:true}
  ];
- page.innerHTML='<a class="category-back" href="#filmmaker"> Back to portfolio</a><h1>My filmmaking <em>work.</em></h1><p>Concepts brought to life through directing, shooting, and editing.</p><div class="film-selection">'+films.map(f=>'<article class="'+(f.vertical?'portrait-film':'')+'"><button type="button" class="art folder-video folder-video-youtube" data-folder-youtube="'+f.id+'" data-folder-portrait="'+!!f.vertical+'" aria-label="Play '+f.title+' on YouTube"><img class="folder-thumbnail" src="https://i.ytimg.com/vi/'+f.id+'/maxresdefault.jpg" data-yt-thumb="'+f.id+'" data-thumb-tier="0" alt="" loading="lazy" decoding="async"><span class="folder-youtube-title">'+f.title+'</span><span class="folder-youtube-label">YouTube</span><span class="folder-play-icon" aria-hidden="true"></span></button><span class="film-name">'+f.title+'</span></article>').join('')+'</div>';
- document.title='Filmmaking - Chinmay';window.scrollTo({top:0,behavior:'instant'});return;
+ page.innerHTML='<a class="category-back" href="#filmmaker">← Back to portfolio</a><h1>My filmmaking <em>work.</em></h1><p>Concepts brought to life through directing, shooting, and editing.</p><div class="film-selection">'+films.map(f=>'<article class="'+(f.vertical?'portrait-film':'')+'"><button type="button" class="art folder-video folder-video-youtube" data-folder-youtube="'+f.id+'" data-folder-portrait="'+!!f.vertical+'" aria-label="Play '+f.title+' on YouTube"><img class="folder-thumbnail" src="https://i.ytimg.com/vi/'+f.id+'/maxresdefault.jpg" data-yt-thumb="'+f.id+'" data-thumb-tier="0" alt="" loading="lazy" decoding="async"><span class="folder-youtube-title">'+f.title+'</span><span class="folder-youtube-label">YouTube</span><span class="folder-play-icon" aria-hidden="true"></span></button><span class="film-name">'+f.title+'</span></article>').join('')+'</div>';
+ document.title='Filmmaking — Chinmay';window.scrollTo({top:0,behavior:'instant'});return;
  }
  const estateProjects=[{id:'estate-01',title:'Speedramp /01',sub:'Vertical film',short:true,hoverYoutube:'_1wsl1O5UiI'},{id:'estate-02',title:'Show flat edit',sub:'Property film',hoverYoutube:'rnzhy9eQ6-0'},{id:'estate-03',title:'3D VFX Tracking',sub:'Vertical film',short:true,hoverYoutube:'hlUYD6dz5v0'},{id:'estate-05',title:'Interior',sub:'Vertical film',short:true,hoverYoutube:'B0FPNMKNBVk'},{id:'estate-06',title:'Map animations',sub:'Property film',hoverYoutube:'kzFZL8x67LM'}];
  const socialEvents = ['QukK7zYmbb8', 'E26azrS-D44', 'uDQY2q9SXaw'].map((hoverYoutube, index) => ({
@@ -276,12 +276,12 @@ function renderCategoryRoute(){
  const list=(c.slug==='brand-films'?brandFilms:c.slug==='social-events'?socialEvents:c.slug==='real-estate'?estateProjects:c.slug==='brands-sales'?[{"id":"vertical-edit-1","title":"Vertical Edit / 01","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"0LC2CM3dDVw"},{"id":"vertical-edit-2","title":"Vertical Edit / 02","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"3nqwTIdbVqo"},{"id":"vertical-edit-3","title":"Vertical Edit / 03","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"Jn0iJJYcuuI"},{"id":"vertical-edit-4","title":"Vertical Edit / 04","sub":"","type":"creator-hover","cat":[1],"short":true,"localVideo":"reel-previews/ido-original.mp4"},{"id":"vertical-edit-5","title":"Vertical Edit / 05","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"A-lWc2pUlTc"}]:c.slug==='podcasts-creators'?[data.find(p=>p.id==='milad-teaser'),{id:'creator-milad-video',title:'story telling edit',video:'IPO7RXg8twY'},{id:'creator-horizontal-02',title:'VSL Edit',sub:'Creator video',type:'podcast',cat:[2],video:'zlJ1bJ3OI2w'},{id:'creator-horizontal-03',title:'Podcast Teaser 02',sub:'Creator video',type:'podcast',cat:[2],video:'fq-pdTcr8io'}]:c.slug==='motion-saas'?data.filter(p=>['saas-v1','saas-youtube-02','motion-youtube-vertical','soft-drink-motion'].includes(p.id)):data.filter(c.match)).map(p=>c.slug==='podcasts-creators'?{...p,title:p.id==='milad-teaser'?'Podcast Teaser 01':p.title,type:'creator-hover',localVideo:undefined,video:undefined,hoverYoutube:p.id==='milad-teaser'?'ZQ1RTVIicQ8':p.video}:p).map(p=>{
    if(c.slug==='motion-saas'&&p.id==='saas-v1')return {...p,localVideo:'reel-previews/saas-featured-original.mp4',categoryPreview:'featured-previews/saas-featured.mp4',poster:'posters/saas-v1.jpg'};
    if(c.slug!=='music-visualizers')return p;
-   if(p.id==='music-hybrid')return {id:'isharey',title:'ISHAREY / AtharvaMusic',sub:'T-Series � Music visualizer',type:'music',cat:[4],video:'5S7Wy1Gt-Jc',musicYoutube:true};
+   if(p.id==='music-hybrid')return {id:'isharey',title:'ISHAREY / AtharvaMusic',sub:'T-Series · Music visualizer',type:'music',cat:[4],video:'5S7Wy1Gt-Jc',musicYoutube:true};
    if(p.id==='tu-hi-meri-shab-hai')return {...p,musicPreview:'clips/tu-hi-meri-shab-hai-small.mp4',poster:'posters/tu-hi-meri-shab-hai.jpg'};
    if(p.id==='visualizer-one')return {...p,musicPreview:'featured-previews/kaam-25.mp4',poster:'posters/music-hybrid.jpg'};
    if(p.id==='visualizer-two')return {...p,musicYoutube:true};
    return p;
- });page.innerHTML='<a class="category-back" href="#library"> Back to collections</a><div class="number">THE WORK / '+c.name.toUpperCase()+'</div><h1>'+c.name+'</h1><p class="category-description">'+c.desc+'</p><div class="category-videos">'+list.map(folderCard).join('')+'</div>';
+ });page.innerHTML='<a class="category-back" href="#library">← Back to collections</a><div class="number">THE WORK / '+c.name.toUpperCase()+'</div><h1>'+c.name+'</h1><p class="category-description">'+c.desc+'</p><div class="category-videos">'+list.map(folderCard).join('')+'</div>';
  if(c.slug==='brand-films'){page.querySelector(':scope > .number')?.remove();}
  if(c.slug==='social-events'){
    page.querySelector(':scope > .number').remove();
@@ -296,7 +296,7 @@ page.classList.toggle('vertical-edits-page',c.slug==='brands-sales');if(c.slug==
  page.classList.toggle('creator-two-videos',c.slug==='podcasts-creators');
  if(c.slug==='podcasts-creators'){page.querySelector('.category-description')?.remove();page.querySelector(':scope > .number')?.remove();page.querySelector('h1').innerHTML='<span class="creator-title-accent">Podcasts</span> &amp; Creators';}
  if(c.slug==='motion-saas'){page.classList.add('motion-saas-page');page.querySelector('.category-description')?.remove();const cards=[...page.querySelectorAll('.category-videos > .card')];let landscape=0,portrait=0;list.forEach((p,i)=>{cards[i].classList.add(p.short?'motion-portrait':'motion-landscape');if(p.short){portrait++;cards[i].style.setProperty('--slot',Math.ceil(portrait/2));cards[i].style.setProperty('--side',portrait%2?1:3)}else cards[i].style.setProperty('--slot',++landscape)});}else page.classList.remove('motion-saas-page');
- page.classList.remove('animate-enter');requestAnimationFrame(()=>page.classList.add('animate-enter'));document.title=c.name+' - Chinmay';window.scrollTo({top:0,behavior:'instant'});
+ page.classList.remove('animate-enter');requestAnimationFrame(()=>page.classList.add('animate-enter'));document.title=c.name+' — Chinmay';window.scrollTo({top:0,behavior:'instant'});
 }
 window.addEventListener('hashchange',renderCategoryRoute);renderCategoryRoute();
 
@@ -333,7 +333,7 @@ document.addEventListener('click',event=>{
   const ratio=portrait?9/16:16/9;
   modal.classList.add('music-youtube-modal');
   modal.classList.toggle('youtube-portrait-modal',portrait);
-  openDialog('<div class="music-youtube-frame"><iframe title="'+title+'" width="640" height="360" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="music-youtube-fallback" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Watch on YouTube ?</a>');
+  openDialog('<div class="music-youtube-frame"><iframe title="'+title+'" width="640" height="360" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="music-youtube-fallback" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Watch on YouTube ↗</a>');
   const host=body.querySelector('.music-youtube-frame'),frame=host.querySelector('iframe');
   const fit=()=>{
     if(!host.clientWidth)return;
@@ -546,3 +546,4 @@ reelControls.addEventListener('click', event => {
   if (!button) return;
   selectOrganicReel((activeReel + Number(button.dataset.reelStep) + organicReels.length) % organicReels.length);
 });
+
