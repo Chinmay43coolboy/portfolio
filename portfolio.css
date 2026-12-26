@@ -1216,4 +1216,11 @@ dialog:has(.bts-expanded)::backdrop{background:#000c;backdrop-filter:blur(8px);a
 .intro-headline h1{font-family:'Space Grotesk','DM Sans',sans-serif;font-size:clamp(35px,5.7vw,78px);font-weight:600;letter-spacing:-.055em;line-height:1.05;margin:0 auto;max-width:1070px;color:#f2f1ed;text-wrap:balance}
 .intro-headline h1 span{display:block;color:#efd52b}
 .intro-headline .intro-subtitle{font-size:clamp(14px,1.65vw,19px);line-height:1.5;max-width:690px;color:#c0bfb9;margin:20px auto 0;text-wrap:balance}
-@media(max-width:600px){.intro-headline{padding:38px 4px 26px}.intro-headline .intro-role{margin-bottom:12px}.intro-headline h1{font-size:clamp(29px,8.2vw,42px);letter-spacing:-.045em}.intro-headline .intro-subtitle{font-size:14px;line-height:1.55;margin-top:14px;max-width:340px}}
+.intro-headline .intro-subtitle-mobile{display:none}
+@media(max-width:600px){
+  .intro-headline{padding:clamp(50px,14vw,76px) 14px clamp(46px,12vw,64px)}
+  .intro-headline .intro-role,.intro-headline .intro-subtitle-desktop{display:none}
+  .intro-headline .intro-subtitle-mobile{display:inline}
+  .intro-headline h1{font-size:clamp(26px,7.7vw,42px);letter-spacing:-.045em;line-height:1.14}
+  .intro-headline .intro-subtitle{font-size:14px;line-height:1.65;margin-top:18px;max-width:300px}
+}
