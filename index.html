@@ -1,7 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chinmay — Editing in every dimension</title><meta name="description" content="An interactive prototype of a video editing and motion design portfolio.">
 <link rel="stylesheet" href="portfolio.css?v=clean-video-players">
-<style>.testimonial-photo{cursor:pointer}#modalContent a{color:#efd52b}#modalContent video{min-height:180px}</style><link rel="stylesheet" href="video-player.css?v=p4"><link rel="preconnect" href="https://res.cloudinary.com"><link rel="preconnect" href="https://www.youtube.com"></head>
+<style>.testimonial-photo{cursor:pointer}#modalContent a{color:#efd52b}#modalContent video{min-height:180px}</style><link rel="stylesheet" href="video-player.css?v=p4"><link rel="preconnect" href="https://res.cloudinary.com"><link rel="preconnect" href="https://www.youtube.com"><style id="folder-click-to-play-style">
+#categoryPage .category-videos .folder-video{position:relative;display:block;padding:0;overflow:hidden;text-align:left;background:#151515;color:#fff;cursor:pointer;isolation:isolate}
+#categoryPage .category-videos .folder-video::after{display:none}
+#categoryPage .category-videos .folder-thumbnail{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#categoryPage .category-videos .folder-video-youtube::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.58),transparent 25%,transparent 76%,rgba(0,0,0,.55))}
+#categoryPage .folder-youtube-title{position:absolute;top:12px;left:12px;right:12px;font-size:clamp(10px,1.1vw,15px);font-weight:700;line-height:1.25;text-shadow:0 1px 4px #000;z-index:2;pointer-events:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#categoryPage .folder-youtube-label{position:absolute;right:12px;bottom:12px;font-size:clamp(10px,1vw,13px);font-weight:700;line-height:1;z-index:2;pointer-events:none;text-shadow:0 1px 5px #000}
+#categoryPage .folder-play-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(42px,5vw,58px);aspect-ratio:1.48;display:grid;place-items:center;background:#ff1534;border-radius:10px;z-index:3;pointer-events:none;box-shadow:0 2px 12px #0004;transition:background .15s ease}
+#categoryPage .folder-play-icon::after{content:"";width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:12px solid white;margin-left:3px}
+#categoryPage .folder-video:hover .folder-play-icon,#categoryPage .folder-video:focus-visible .folder-play-icon{background:#e70023}
+@media(max-width:600px){#categoryPage .folder-youtube-title{top:9px;left:9px;right:9px}#categoryPage .folder-youtube-label{right:9px;bottom:9px}#categoryPage .folder-play-icon{border-radius:8px}}
+</style></head>
 <body>
 <div class="proto">INTERACTIVE PROTOTYPE · Illustrative artwork stands in for your videos. Showreel and Marathon film are linked.</div><div class="wrap">
 <nav>
@@ -255,7 +266,7 @@
 </div>
 
 <script src="cloud-videos.js?v=cloud6"></script>
-<script src="portfolio.js?v=sharp-covers-hover-v2"></script>
+<script src="portfolio.js?v=folder-click-play"></script>
 <script src="categories.js?v=youtube-visibility"></script>
 <script src="youtube-fit.js?v=2"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
