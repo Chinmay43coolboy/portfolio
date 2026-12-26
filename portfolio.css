@@ -1229,3 +1229,7 @@ dialog:has(.bts-expanded)::backdrop{background:#000c;backdrop-filter:blur(8px);a
 .wrap > nav{border-bottom:0;flex-wrap:nowrap;gap:16px}
 .wrap > nav .navlinks{width:auto;flex:0 0 auto;justify-content:flex-end;white-space:nowrap}
 @media(max-width:800px){.wrap > nav{height:72px;padding-block:12px}.wrap > nav .logo small{display:none}.wrap > nav .navlinks{font-size:13px}}
+
+/* Compact contact CTA with the existing portfolio accent. */
+.wrap > nav .navlinks a:last-child{display:inline-flex;align-items:center;justify-content:center;background:#efd52b;color:#15140c;border-radius:6px;padding:6px 12px;font-size:inherit;font-weight:600;line-height:1.2;text-decoration:none;transition:background-color .18s ease}
+.wrap > nav .navlinks a:last-child:hover{background:#ffe653}
