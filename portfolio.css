@@ -1163,3 +1163,46 @@ dialog:has(.bts-expanded)::backdrop{background:#000c;backdrop-filter:blur(8px);a
   display:inline-block;font-size:12px;margin-top:8px;color:#efd52b;
 }
 #modal.music-youtube-modal .close{z-index:5}
+
+
+/* Click the artwork itself, without redundant play badges. */
+.art .play{display:none!important}
+.testimonial-photo .testimonial-play{
+  position:absolute;inset:0;transform:none;width:100%;height:100%;
+  border:0;border-radius:0;background:transparent;color:transparent;
+  font-size:0;box-shadow:none;z-index:3;
+}
+.testimonial-photo .testimonial-play:focus-visible{outline:2px solid #efd52b;outline-offset:-3px}
+
+/* The film is the player: no oversized dialog panel around portrait video. */
+#modal.music-youtube-modal {
+  --youtube-ratio:1.7777777778;
+  position:fixed;inset:0;margin:auto;
+  width:min(calc(100vw - 40px),1400px,calc((100vh - 88px) * var(--youtube-ratio)));
+  height:fit-content;max-height:none;max-width:none;
+  padding:0;border:0;border-radius:12px;
+  background:transparent;overflow:visible;
+  box-shadow:0 18px 80px #000b;
+}
+#modal.music-youtube-modal.youtube-portrait-modal{--youtube-ratio:.5625}
+@supports(height:100dvh){
+  #modal.music-youtube-modal{width:min(calc(100vw - 40px),1400px,calc((100dvh - 88px) * var(--youtube-ratio)))}
+}
+#modal.music-youtube-modal::backdrop{background:rgba(0,0,0,.88);backdrop-filter:none}
+#modal.music-youtube-modal #modalContent{width:100%;margin:0;padding:0}
+#modal.music-youtube-modal .music-youtube-frame{aspect-ratio:var(--youtube-ratio);border-radius:12px}
+#modal.music-youtube-modal .close{
+  position:absolute;float:none;top:0;right:-49px;width:40px;height:40px;
+  border:1px solid #ffffff66;background:#101010c9;color:#fff;
+  z-index:10;font-size:22px;line-height:1;display:grid;place-items:center;
+}
+#modal.music-youtube-modal .music-youtube-fallback{
+  position:absolute;bottom:-24px;right:0;margin:0;padding:0;
+  font-size:11px;color:#ccc;text-decoration:none;background:none;
+}
+#modal.music-youtube-modal .music-youtube-fallback:hover{color:#efd52b}
+@media(max-width:700px){
+  #modal.music-youtube-modal .close{top:-42px;right:0;width:34px;height:34px}
+}
+
+#modal.music-youtube-modal:not(.youtube-portrait-modal) .close{top:-42px;right:0;width:34px;height:34px}

@@ -27,18 +27,18 @@ const data=[
 {id:'visualizer-one',title:'Kaam 25 / Martin Madarazo',sub:'Music visualizer',type:'music',cat:[4],localVideo:'assets/kaam-25-visualizer.mp4'},
 {id:'visualizer-two',title:'Visualizer / 02',sub:'Music visuals',type:'music',cat:[4],video:'HYcs6fAq4vg'}];
 function artwork(p){
- if(p.musicPreview)return '<button type="button" class="art music-card-preview'+(p.short?' vertical':'')+'" '+(p.musicYoutubeId?'data-music-youtube="'+p.musicYoutubeId+'"':'data-project="'+p.id+'"')+' aria-label="Play '+p.title+'"><img class="music-poster" src="'+p.poster+'" alt="" loading="eager"><video muted loop playsinline preload="none" poster="'+p.poster+'" data-music-preview="'+p.musicPreview+'" data-preview="'+p.localVideo+'" aria-hidden="true"></video><span class="play" aria-hidden="true">▶</span></button>';
- if(p.musicYoutube)return '<a class="art music-youtube-preview" data-music-youtube="'+p.video+'" href="https://www.youtube.com/watch?v='+p.video+'" target="_blank" rel="noopener" aria-label="Watch '+p.title+' on YouTube"><img class="music-poster" src="https://i.ytimg.com/vi/'+p.video+'/hqdefault.jpg" alt="" loading="eager"><iframe src="https://www.youtube.com/embed/'+p.video+'?autoplay=1&mute=1&loop=1&playlist='+p.video+'&controls=0&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin)+'" title="'+p.title+'" tabindex="-1" aria-hidden="true" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><span class="play" aria-hidden="true">▶</span></a>';
+ if(p.musicPreview)return '<button type="button" class="art music-card-preview'+(p.short?' vertical':'')+'" '+(p.musicYoutubeId?'data-music-youtube="'+p.musicYoutubeId+'"':'data-project="'+p.id+'"')+' aria-label="Play '+p.title+'"><img class="music-poster" src="'+p.poster+'" alt="" loading="eager"><video muted loop playsinline preload="none" poster="'+p.poster+'" data-music-preview="'+p.musicPreview+'" data-preview="'+p.localVideo+'" aria-hidden="true"></video></button>';
+ if(p.musicYoutube)return '<a class="art music-youtube-preview" data-music-youtube="'+p.video+'" href="https://www.youtube.com/watch?v='+p.video+'" target="_blank" rel="noopener" aria-label="Watch '+p.title+' on YouTube"><img class="music-poster" src="https://i.ytimg.com/vi/'+p.video+'/hqdefault.jpg" alt="" loading="eager"><iframe src="https://www.youtube.com/embed/'+p.video+'?autoplay=1&mute=1&loop=1&playlist='+p.video+'&controls=0&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin)+'" title="'+p.title+'" tabindex="-1" aria-hidden="true" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></a>';
  if(p.id==='vertical-edit-4'&&p.localVideo)return '<button class="art vertical-local-preview" data-local-hover data-local-src="'+p.localVideo+'" aria-label="Play Ido Lederman"><video src="'+p.localVideo+'#t=0.1" muted loop playsinline preload="metadata"></video></button>';
 
  if (p.id?.startsWith('vertical-edit-') && p.hoverYoutube) {
-  return '<button type="button" class="art motion-hover estate-vertical" data-vertical-youtube="' + p.hoverYoutube + '" aria-label="Play ' + p.title + '"><img src="https://i.ytimg.com/vi/' + p.hoverYoutube + '/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></button>';
+  return '<button type="button" class="art motion-hover estate-vertical" data-vertical-youtube="' + p.hoverYoutube + '" aria-label="Play ' + p.title + '"><img src="https://i.ytimg.com/vi/' + p.hoverYoutube + '/hqdefault.jpg" alt="" loading="lazy"></button>';
  }
  if(p.hoverYoutube)return '<a class="art '+(['saas','creator-hover'].includes(p.type)?'motion-hover':'estate-hover')+' '+(p.short?'estate-vertical':'')+'" href="https://www.youtube.com/watch?v='+p.hoverYoutube+'" target="_blank" rel="noopener" data-youtube-hover="'+p.hoverYoutube+'" aria-label="Watch '+p.title+' on YouTube"><img src="https://i.ytimg.com/vi/'+p.hoverYoutube+'/hqdefault.jpg" alt="'+p.title+'" loading="lazy"></a>';
 
  if(p.externalUrl)return '<a class="art" href="'+p.externalUrl+'" target="_blank" rel="noopener" aria-label="Watch ISHAREY on YouTube"><img src="https://i.ytimg.com/vi/5S7Wy1Gt-Jc/hqdefault.jpg" alt="ISHAREY — AtharvaMusic, T-Series" style="width:100%;height:100%;object-fit:cover"></a>';
  if(p.video)return '<div class="art remote-project" aria-label="'+p.title+'"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none" src="https://www.youtube.com/embed/'+p.video+'?autoplay=1&mute=1&loop=1&playlist='+p.video+'&controls=0&playsinline=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + '" title="'+p.title+'" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="origin"></iframe><span class="asset-label">MUSIC VISUALIZER</span></div>';
- if(p.short && p.localVideo) return '<button class="art vertical short-cover" data-project="'+p.id+'" aria-label="Play '+p.title+'"><video muted playsinline loop preload="none" data-preview="'+p.localVideo+'#t=0.1"></video><span class="play">▶</span></button>';if(p.localVideo)return '<button class="art local-project" data-project="'+p.id+'" aria-label="Play '+p.title+'"><video data-preview="'+p.localVideo+'#t=1" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="asset-label">SELECTED WORK</span><span class="play">▶</span></button>';let inner='';if(p.type==='estate')inner='<div class="buildings"><i></i><i></i><i></i></div>';if(p.type==='saas')inner='<div class="ui"><b>A clearer workflow.</b><div class="bars"><i></i><i></i><i></i><i></i></div></div>';if(p.type==='podcast')inner='<div class="wave">'+Array.from({length:35},(_,i)=>'<i style="--h:'+((i*17%55)+8)+'px"></i>').join('')+'</div><div class="mic"></div>';if(p.type==='music')inner='<div class="orb"></div>';if(p.type==='talk')inner='<div class="portrait"></div><div class="caption">Make every word count.</div>';let title=p.type.startsWith('motion')?'MAKE<br>IT <b>MOVE.</b>':p.type==='estate'?'A different<br>perspective.':p.type==='saas'?'Complex → clear.':p.type==='podcast'?'Worth a listen.':'Sound. Into sight.';return '<button class="art '+p.type+(p.short?' vertical':'')+'" data-project="'+p.id+'" aria-label="Open '+p.title+'"><span class="asset-label">'+(p.video?'REAL PROJECT · WATCH FILM':'ILLUSTRATIVE VIDEO PLACEHOLDER')+'</span>'+inner+'<span class="art-title">'+title+'</span><span class="play">▶</span></button>'}
+ if(p.short && p.localVideo) return '<button class="art vertical short-cover" data-project="'+p.id+'" aria-label="Play '+p.title+'"><video muted playsinline loop preload="none" data-preview="'+p.localVideo+'#t=0.1"></video></button>';if(p.localVideo)return '<button class="art local-project" data-project="'+p.id+'" aria-label="Play '+p.title+'"><video data-preview="'+p.localVideo+'#t=1" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="asset-label">SELECTED WORK</span></button>';let inner='';if(p.type==='estate')inner='<div class="buildings"><i></i><i></i><i></i></div>';if(p.type==='saas')inner='<div class="ui"><b>A clearer workflow.</b><div class="bars"><i></i><i></i><i></i><i></i></div></div>';if(p.type==='podcast')inner='<div class="wave">'+Array.from({length:35},(_,i)=>'<i style="--h:'+((i*17%55)+8)+'px"></i>').join('')+'</div><div class="mic"></div>';if(p.type==='music')inner='<div class="orb"></div>';if(p.type==='talk')inner='<div class="portrait"></div><div class="caption">Make every word count.</div>';let title=p.type.startsWith('motion')?'MAKE<br>IT <b>MOVE.</b>':p.type==='estate'?'A different<br>perspective.':p.type==='saas'?'Complex → clear.':p.type==='podcast'?'Worth a listen.':'Sound. Into sight.';return '<button class="art '+p.type+(p.short?' vertical':'')+'" data-project="'+p.id+'" aria-label="Open '+p.title+'"><span class="asset-label">'+(p.video?'REAL PROJECT · WATCH FILM':'ILLUSTRATIVE VIDEO PLACEHOLDER')+'</span>'+inner+'<span class="art-title">'+title+'</span></button>'}
 function card(p,n){return '<article class="card">'+artwork(p)+'<div class="meta"><div><h3>'+p.title+'</h3><p>'+p.sub+'</p></div><span>'+String(n+1).padStart(2,'0')+'</span></div></article>'}
 document.querySelector('#featured').innerHTML=data.filter(p=>p.featured).map(p=>p.id==='saas-v1'?{...p,localVideo:'reel-previews/saas-featured-original.mp4'}:p.id==='milad-teaser'?{...p,localVideo:'reel-previews/featured-02-latest.mp4'}:p.id==='simpson-vsl'?{...p,title:'Bagul edit',sub:'Video editing',localVideo:'reel-previews/bagul-edit.mp4'}:p).map(card).join('');const shortFormReels = data.filter(p => p.short && p.id !== 'motion-youtube-vertical').slice(0, 9)
   .map(p => {
@@ -292,39 +292,37 @@ const musicPlayerObserver=new MutationObserver(scheduleMusicCategoryPreviews);
 for(const node of [document.getElementById('videoPlayer'),document.getElementById('modal')])if(node)musicPlayerObserver.observe(node,{attributes:true,attributeFilter:['hidden','open']});
 scheduleMusicCategoryPreviews();
 
-// Full YouTube playback for the two already-linked music videos.
+// Use one tightly fitted YouTube dialog for landscape and portrait work.
 let musicEmbedResize;
 document.addEventListener('click',event=>{
-  const trigger=event.target.closest('#categoryPage [data-music-youtube]');
+  const trigger=event.target.closest('#categoryPage [data-music-youtube], #categoryPage [data-vertical-youtube]');
   if(!trigger)return;
   event.preventDefault();
-  const id=trigger.dataset.musicYoutube;
+  const portrait=!!trigger.dataset.verticalYoutube;
+  const id=trigger.dataset.verticalYoutube||trigger.dataset.musicYoutube;
   if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;
   const title=trigger.getAttribute('aria-label');
+  const ratio=portrait?9/16:16/9;
   modal.classList.add('music-youtube-modal');
+  modal.classList.toggle('youtube-portrait-modal',portrait);
   openDialog('<div class="music-youtube-frame"><iframe title="'+title+'" width="640" height="360" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="music-youtube-fallback" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Watch on YouTube ↗</a>');
   const host=body.querySelector('.music-youtube-frame'),frame=host.querySelector('iframe');
   const fit=()=>{
     if(!host.clientWidth)return;
-    const width=Math.max(384,host.clientWidth),height=Math.round(width*9/16);
+    // Size YouTube's viewport to the actual film aspect ratio, then scale
+    // the entire viewport down only when the device is small.
+    const width=Math.max(portrait?480:640,host.clientWidth);
+    const height=Math.round(width/ratio);
     frame.width=width;frame.height=height;
     host.style.setProperty('--music-frame-width',width+'px');
     host.style.setProperty('--music-frame-height',height+'px');
     host.style.setProperty('--music-frame-scale',host.clientWidth/width);
   };
   fit();
-  frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
+  frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&controls=1';
   if(window.ResizeObserver){musicEmbedResize?.disconnect();musicEmbedResize=new ResizeObserver(fit);musicEmbedResize.observe(host);}
 });
-modal.addEventListener('close',()=>{musicEmbedResize?.disconnect();modal.classList.remove('music-youtube-modal')});
-
-document.addEventListener('click', event => {
-  const button = event.target.closest('[data-vertical-youtube]');
-  if (!button) return;
-
-  const id = button.dataset.verticalYoutube;
-  openDialog('<iframe class="short-player" src="https://www.youtube.com/embed/' + id + '?autoplay=1&amp;playsinline=1" title="' + button.getAttribute('aria-label') + '" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p><a class="pill" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">Watch on YouTube</a></p>');
-});
+modal.addEventListener('close',()=>{musicEmbedResize?.disconnect();modal.classList.remove('music-youtube-modal','youtube-portrait-modal')});
 
 {
   const timeline = document.querySelector('.crafted-sequence');
