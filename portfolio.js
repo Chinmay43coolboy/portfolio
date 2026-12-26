@@ -29,7 +29,11 @@ const data=[
 function artwork(p){
  if(p.musicPreview)return '<button type="button" class="art music-card-preview'+(p.short?' vertical':'')+'" '+(p.musicYoutubeId?'data-music-youtube="'+p.musicYoutubeId+'"':'data-project="'+p.id+'"')+' aria-label="Play '+p.title+'"><img class="music-poster" src="'+p.poster+'" alt="" loading="eager"><video muted loop playsinline preload="none" poster="'+p.poster+'" data-music-preview="'+p.musicPreview+'" data-preview="'+p.localVideo+'" aria-hidden="true"></video></button>';
  if(p.musicYoutube)return '<a class="art music-youtube-preview" data-music-youtube="'+p.video+'" href="https://www.youtube.com/watch?v='+p.video+'" target="_blank" rel="noopener" aria-label="Watch '+p.title+' on YouTube"><img class="music-poster" src="https://i.ytimg.com/vi/'+p.video+'/hqdefault.jpg" alt="" loading="eager"><iframe src="https://www.youtube.com/embed/'+p.video+'?autoplay=1&mute=1&loop=1&playlist='+p.video+'&controls=0&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin)+'" title="'+p.title+'" tabindex="-1" aria-hidden="true" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></a>';
- if(p.id==='vertical-edit-4'&&p.localVideo)return '<button class="art vertical-local-preview" data-local-hover data-local-src="'+p.localVideo+'" aria-label="Play Ido Lederman"><video src="'+p.localVideo+'#t=0.1" muted loop playsinline preload="metadata"></video></button>';
+ if(p.id==='vertical-edit-4'&&p.localVideo){
+  const source=window.portfolioCloud[p.localVideo];
+  const poster=source.replace('/video/upload/','/video/upload/so_1,w_540,q_auto/').replace(/\.mp4$/i,'.jpg');
+  return '<button type="button" class="art vertical-local-preview" data-local-hover data-local-src="'+p.localVideo+'" aria-label="Play Ido Lederman"><video src="'+source+'" poster="'+poster+'" muted loop playsinline preload="none"></video></button>';
+ }
 
  if (p.id?.startsWith('vertical-edit-') && p.hoverYoutube) {
   return '<button type="button" class="art motion-hover estate-vertical" data-vertical-youtube="' + p.hoverYoutube + '" aria-label="Play ' + p.title + '"><img src="https://i.ytimg.com/vi/' + p.hoverYoutube + '/hqdefault.jpg" alt="" loading="lazy"></button>';
@@ -241,7 +245,7 @@ function renderCategoryRoute(){
    id: 'brand-film-' + (index + 1), title: 'Brand Film / 0' + (index + 1), sub: '', type: 'creator-hover', hoverYoutube
  }));
  page.classList.toggle('brand-films-page', c.slug === 'brand-films');
- const list=(c.slug==='brand-films'?brandFilms:c.slug==='social-events'?socialEvents:c.slug==='real-estate'?estateProjects:c.slug==='brands-sales'?[{"id":"vertical-edit-1","title":"Vertical Edit / 01","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"0LC2CM3dDVw"},{"id":"vertical-edit-2","title":"Vertical Edit / 02","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"3nqwTIdbVqo"},{"id":"vertical-edit-3","title":"Vertical Edit / 03","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"Jn0iJJYcuuI"},{"id":"vertical-edit-4","title":"Vertical Edit / 04","sub":"","type":"creator-hover","cat":[1],"short":true,"localVideo":"assets/Ido%20lederman.mp4"},{"id":"vertical-edit-5","title":"Vertical Edit / 05","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"A-lWc2pUlTc"}]:c.slug==='podcasts-creators'?[data.find(p=>p.id==='milad-teaser'),{id:'creator-milad-video',title:'story telling edit',video:'IPO7RXg8twY'},{id:'creator-horizontal-02',title:'VSL Edit',sub:'Creator video',type:'podcast',cat:[2],video:'zlJ1bJ3OI2w'},{id:'creator-horizontal-03',title:'Podcast Teaser 02',sub:'Creator video',type:'podcast',cat:[2],video:'fq-pdTcr8io'}]:c.slug==='motion-saas'?data.filter(p=>['saas-v1','saas-youtube-02','motion-youtube-vertical','soft-drink-motion'].includes(p.id)):data.filter(c.match)).map(p=>c.slug==='podcasts-creators'?{...p,title:p.id==='milad-teaser'?'Podcast Teaser 01':p.title,type:'creator-hover',localVideo:undefined,video:undefined,hoverYoutube:p.id==='milad-teaser'?'ZQ1RTVIicQ8':p.video}:p).map(p=>{
+ const list=(c.slug==='brand-films'?brandFilms:c.slug==='social-events'?socialEvents:c.slug==='real-estate'?estateProjects:c.slug==='brands-sales'?[{"id":"vertical-edit-1","title":"Vertical Edit / 01","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"0LC2CM3dDVw"},{"id":"vertical-edit-2","title":"Vertical Edit / 02","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"3nqwTIdbVqo"},{"id":"vertical-edit-3","title":"Vertical Edit / 03","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"Jn0iJJYcuuI"},{"id":"vertical-edit-4","title":"Vertical Edit / 04","sub":"","type":"creator-hover","cat":[1],"short":true,"localVideo":"reel-previews/ido-original.mp4"},{"id":"vertical-edit-5","title":"Vertical Edit / 05","sub":"","type":"creator-hover","cat":[1],"short":true,"hoverYoutube":"A-lWc2pUlTc"}]:c.slug==='podcasts-creators'?[data.find(p=>p.id==='milad-teaser'),{id:'creator-milad-video',title:'story telling edit',video:'IPO7RXg8twY'},{id:'creator-horizontal-02',title:'VSL Edit',sub:'Creator video',type:'podcast',cat:[2],video:'zlJ1bJ3OI2w'},{id:'creator-horizontal-03',title:'Podcast Teaser 02',sub:'Creator video',type:'podcast',cat:[2],video:'fq-pdTcr8io'}]:c.slug==='motion-saas'?data.filter(p=>['saas-v1','saas-youtube-02','motion-youtube-vertical','soft-drink-motion'].includes(p.id)):data.filter(c.match)).map(p=>c.slug==='podcasts-creators'?{...p,title:p.id==='milad-teaser'?'Podcast Teaser 01':p.title,type:'creator-hover',localVideo:undefined,video:undefined,hoverYoutube:p.id==='milad-teaser'?'ZQ1RTVIicQ8':p.video}:p).map(p=>{
    if(c.slug!=='music-visualizers')return p;
    if(p.id==='music-hybrid')return {id:'isharey',title:'ISHAREY / AtharvaMusic',sub:'T-Series · Music visualizer',type:'music',cat:[4],video:'5S7Wy1Gt-Jc',musicYoutube:true};
    if(p.id==='tu-hi-meri-shab-hai')return {...p,musicPreview:'clips/tu-hi-meri-shab-hai-small.mp4',poster:'posters/tu-hi-meri-shab-hai.jpg'};
@@ -291,6 +295,22 @@ document.addEventListener('visibilitychange',scheduleMusicCategoryPreviews);
 const musicPlayerObserver=new MutationObserver(scheduleMusicCategoryPreviews);
 for(const node of [document.getElementById('videoPlayer'),document.getElementById('modal')])if(node)musicPlayerObserver.observe(node,{attributes:true,attributeFilter:['hidden','open']});
 scheduleMusicCategoryPreviews();
+
+// Cloudinary portrait card uses the same native player as other local media.
+document.addEventListener('click',event=>{
+ const card=event.target.closest('#categoryPage [data-local-src]');
+ if(!card)return;
+ event.preventDefault();
+ playPortfolioVideo(card.dataset.localSrc,card.querySelector('video').poster,card.getAttribute('aria-label'));
+});
+document.addEventListener('pointerover',event=>{
+ const card=event.target.closest('#categoryPage [data-local-hover]');
+ if(card&&!card.contains(event.relatedTarget)&&!modal.open&&document.getElementById('videoPlayer')?.hidden!==false&&!matchMedia('(prefers-reduced-motion: reduce)').matches)card.querySelector('video').play().catch(()=>{});
+});
+document.addEventListener('pointerout',event=>{
+ const card=event.target.closest('#categoryPage [data-local-hover]');
+ if(card&&!card.contains(event.relatedTarget))card.querySelector('video').pause();
+});
 
 // Use one tightly fitted YouTube dialog for landscape and portrait work.
 let musicEmbedResize;
