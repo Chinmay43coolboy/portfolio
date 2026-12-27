@@ -100,6 +100,11 @@
 #categoryPage .folder-youtube-title{display:none}
 #modal.music-youtube-modal.youtube-square-modal{--youtube-ratio:1}
 </style>
+<style id="interactive-cursor">
+/* Keep native pointer feedback on every actionable control. */
+html body :is(a[href],button:not(:disabled),summary,[role="button"]:not([aria-disabled="true"]),[role="tab"],[role="checkbox"],[role="radio"],input[type="button"],input[type="submit"],input[type="reset"],select,[data-project],[data-folder-youtube],[data-folder-local],.testimonial-photo){cursor:pointer}
+html body :is(button:disabled,input:disabled,select:disabled,[aria-disabled="true"]){cursor:not-allowed}
+</style>
 </head>
 <body>
 <div class="wrap">
