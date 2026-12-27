@@ -83,6 +83,21 @@
   #categoryPage.music-visualizers-page .category-videos .card:nth-child(6){grid-column:3;grid-row:4/7}
 }
 
+/* Stack the last square right below the vertical card, without waiting for the left column. */
+@media(max-width:700px){
+ #categoryPage.music-visualizers-page .category-videos{container-type:inline-size;column-gap:12px}
+ #categoryPage.music-visualizers-page .category-videos .card:nth-child(6){
+   grid-column:2;grid-row:1/5;align-self:start;min-width:0;
+   margin-top:calc((100cqw - 12px) * 8 / 9 + 40px);
+ }
+}
+@media(max-width:355px){
+ #categoryPage.music-visualizers-page .category-videos .card:nth-child(6){
+   margin-top:calc((100cqw - 12px) * 8 / 9 + 52px);
+ }
+}
+/* Keep titles below cards, not over their thumbnails. */
+#categoryPage .folder-youtube-title{display:none}
 #modal.music-youtube-modal.youtube-square-modal{--youtube-ratio:1}
 </style>
 </head>
