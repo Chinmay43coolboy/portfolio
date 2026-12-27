@@ -32,7 +32,9 @@ const data=[
 {id:'vsl',title:'VSL / from interest to action',sub:'Sales video · Editing',type:'talk',cat:[1]},
 {id:'event',title:'Events / the highlights',sub:'Event editing · Collection',type:'podcast',cat:[1]},
 {id:'visualizer-one',title:'Kaam 25 / Martin Madarazo',sub:'Music visualizer',type:'music',cat:[4],localVideo:'assets/kaam-25-visualizer.mp4'},
-{id:'visualizer-two',title:'Visualizer / 02',sub:'Music visuals',type:'music',cat:[4],video:'HYcs6fAq4vg'}];
+{id:'visualizer-two',title:'Visualizer / 02',sub:'Music visuals',type:'music',cat:[4],video:'HYcs6fAq4vg'},
+{id:'visualizer-three',title:'Visualizer / 03',sub:'Music visuals',type:'music',cat:[4],video:'72J933DI6EA',musicYoutube:true,square:true},
+{id:'visualizer-four',title:'Visualizer / 04',sub:'Music visuals',type:'music',cat:[4],video:'DTmE92_zeAc',musicYoutube:true,square:true}];
 function artwork(p){
  if(p.musicPreview)return '<button type="button" class="art music-card-preview'+(p.short?' vertical':'')+'" '+(p.musicYoutubeId?'data-music-youtube="'+p.musicYoutubeId+'"':'data-project="'+p.id+'"')+' aria-label="Play '+p.title+'"><img class="music-poster" src="'+p.poster+'" alt="" loading="lazy"><video muted loop playsinline preload="none" poster="'+p.poster+'" data-music-preview="'+p.musicPreview+'" data-preview="'+p.localVideo+'" aria-hidden="true"></video></button>';
  if(p.musicYoutube)return '<a class="art music-youtube-preview" data-music-youtube="'+p.video+'" href="https://www.youtube.com/watch?v='+p.video+'" target="_blank" rel="noopener" aria-label="Watch '+p.title+' on YouTube"><img class="music-poster" src="https://i.ytimg.com/vi/'+p.video+'/hqdefault.jpg" alt="" loading="lazy"></a>';
@@ -238,6 +240,7 @@ function folderCard(p,n){
  const youtube=p.musicYoutubeId||p.hoverYoutube||p.video;
  if(!youtube&&!p.localVideo)return card(p,n);
  const vertical=!!p.short;
+ const square=!!p.square;
  const existingPoster={'vertical-edit-1':'posters/social-short-01.jpg','vertical-edit-2':'posters/fraxxo-talk.jpg','vertical-edit-3':'posters/auction-talk-1.jpg','vertical-edit-4':'posters/ido-reel.jpg'}[p.id]||p.poster;
  const poster=existingPoster||(youtube?'https://i.ytimg.com/vi/'+youtube+'/maxresdefault.jpg':'posters/'+p.id+'.jpg');
  const layoutClass=youtube?(p.musicYoutube?'music-youtube-preview':(['saas','creator-hover'].includes(p.type)?'motion-hover':'estate-hover')+(vertical?' estate-vertical':'')):(p.id==='vertical-edit-4'?'vertical-local-preview':p.musicPreview?'music-card-preview'+(vertical?' vertical':''):vertical?'vertical':'');
@@ -245,7 +248,7 @@ function folderCard(p,n){
  const fallback=youtube&&!existingPoster?' data-yt-thumb="'+youtube+'" data-thumb-tier="0"':'';
  const label='Play '+p.title+(youtube?' on YouTube':'');
  const overlay=youtube?'<span class="folder-youtube-title">'+p.title+'</span><span class="folder-youtube-label">YouTube</span>':'';
- return '<article class="card"><button type="button" class="art folder-video '+layoutClass+(youtube?' folder-video-youtube':'')+'" '+attr+' data-folder-portrait="'+vertical+'" aria-label="'+label+'"><img class="folder-thumbnail" '+optimizedImageAttrs(poster,vertical?'(max-width: 700px) 48vw, 33vw':'(max-width: 700px) 48vw, 50vw')+fallback+' alt="" loading="lazy" decoding="async">'+overlay+'<span class="folder-play-icon" aria-hidden="true"></span></button><div class="meta"><div><h3>'+p.title+'</h3><p>'+p.sub+'</p></div><span>'+String(n+1).padStart(2,'0')+'</span></div></article>';
+ return '<article class="card"><button type="button" class="art folder-video '+layoutClass+(youtube?' folder-video-youtube':'')+(square?' folder-square':'')+'" '+attr+' data-folder-portrait="'+vertical+'" data-folder-square="'+square+'" aria-label="'+label+'"><img class="folder-thumbnail" '+optimizedImageAttrs(poster,vertical?'(max-width: 700px) 48vw, 33vw':'(max-width: 700px) 48vw, 50vw')+fallback+' alt="" loading="lazy" decoding="async">'+overlay+'<span class="folder-play-icon" aria-hidden="true"></span></button><div class="meta"><div><h3>'+p.title+'</h3><p>'+p.sub+'</p></div><span>'+String(n+1).padStart(2,'0')+'</span></div></article>';
 }
 
 function renderCategoryRoute(){
@@ -327,12 +330,14 @@ document.addEventListener('click',event=>{
   if(!trigger)return;
   event.preventDefault();
   const portrait=trigger.dataset.folderPortrait==='true';
+  const square=trigger.dataset.folderSquare==='true';
   const id=trigger.dataset.folderYoutube;
   if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;
   const title=trigger.getAttribute('aria-label');
-  const ratio=portrait?9/16:16/9;
+  const ratio=square?1:portrait?9/16:16/9;
   modal.classList.add('music-youtube-modal');
   modal.classList.toggle('youtube-portrait-modal',portrait);
+  modal.classList.toggle('youtube-square-modal',square);
   openDialog('<div class="music-youtube-frame"><iframe title="'+title+'" width="640" height="360" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><a class="music-youtube-fallback" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Watch on YouTube ↗</a>');
   const host=body.querySelector('.music-youtube-frame'),frame=host.querySelector('iframe');
   const fit=()=>{
@@ -350,7 +355,7 @@ document.addEventListener('click',event=>{
   frame.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&controls=1';
   if(window.ResizeObserver){musicEmbedResize?.disconnect();musicEmbedResize=new ResizeObserver(fit);musicEmbedResize.observe(host);}
 });
-modal.addEventListener('close',()=>{musicEmbedResize?.disconnect();modal.classList.remove('music-youtube-modal','youtube-portrait-modal')});
+modal.addEventListener('close',()=>{musicEmbedResize?.disconnect();modal.classList.remove('music-youtube-modal','youtube-portrait-modal','youtube-square-modal')});
 
 {
   const timeline = document.querySelector('.crafted-sequence');
