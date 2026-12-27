@@ -1233,3 +1233,12 @@ dialog:has(.bts-expanded)::backdrop{background:#000c;backdrop-filter:blur(8px);a
 /* Compact contact CTA with the existing portfolio accent. */
 .wrap > nav .navlinks a:last-child{display:inline-flex;align-items:center;justify-content:center;background:#efd52b;color:#15140c;border-radius:6px;padding:6px 12px;font-size:inherit;font-weight:600;line-height:1.2;text-decoration:none;transition:background-color .18s ease}
 .wrap > nav .navlinks a:last-child:hover{background:#ffe653}
+
+/* Keep the workspace centered on phones and simplify the showreel presentation. */
+@media(max-width:800px){
+  .editor-landing{width:100%;margin-inline:auto;min-width:0}
+  .editor-landing .editor-shell{width:100%;max-width:100%;margin:0 auto 20px;overflow:hidden;border-radius:10px}
+  .editor-landing .editor-main{min-width:0}
+  .editor-landing .editor-timeline{display:none}
+  .editor-landing .editor-under-desktop{display:none}
+}
