@@ -32,9 +32,9 @@ const data=[
 {id:'vsl',title:'VSL / from interest to action',sub:'Sales video · Editing',type:'talk',cat:[1]},
 {id:'event',title:'Events / the highlights',sub:'Event editing · Collection',type:'podcast',cat:[1]},
 {id:'visualizer-one',title:'Kaam 25 / Martin Madarazo',sub:'Music visualizer',type:'music',cat:[4],localVideo:'assets/kaam-25-visualizer.mp4'},
-{id:'visualizer-two',title:'Visualizer / 02',sub:'Music visuals',type:'music',cat:[4],video:'HYcs6fAq4vg'},
-{id:'visualizer-three',title:'Visualizer / 03',sub:'Music visuals',type:'music',cat:[4],video:'72J933DI6EA',musicYoutube:true,square:true},
-{id:'visualizer-four',title:'Visualizer / 04',sub:'Music visuals',type:'music',cat:[4],video:'DTmE92_zeAc',musicYoutube:true,square:true}];
+{id:'visualizer-two',title:'Shootout at Lokhandwala Edit',sub:'Music visuals',type:'music',cat:[4],video:'HYcs6fAq4vg'},
+{id:'visualizer-three',title:'Aashiqui 2 edit',sub:'Music visuals',type:'music',cat:[4],video:'72J933DI6EA',musicYoutube:true,square:true},
+{id:'visualizer-four',title:'Rakhlo tum Chupake edit',sub:'Music visuals',type:'music',cat:[4],video:'DTmE92_zeAc',musicYoutube:true,square:true}];
 function artwork(p){
  if(p.musicPreview)return '<button type="button" class="art music-card-preview'+(p.short?' vertical':'')+'" '+(p.musicYoutubeId?'data-music-youtube="'+p.musicYoutubeId+'"':'data-project="'+p.id+'"')+' aria-label="Play '+p.title+'"><img class="music-poster" src="'+p.poster+'" alt="" loading="lazy"><video muted loop playsinline preload="none" poster="'+p.poster+'" data-music-preview="'+p.musicPreview+'" data-preview="'+p.localVideo+'" aria-hidden="true"></video></button>';
  if(p.musicYoutube)return '<a class="art music-youtube-preview" data-music-youtube="'+p.video+'" href="https://www.youtube.com/watch?v='+p.video+'" target="_blank" rel="noopener" aria-label="Watch '+p.title+' on YouTube"><img class="music-poster" src="https://i.ytimg.com/vi/'+p.video+'/hqdefault.jpg" alt="" loading="lazy"></a>';
