@@ -334,6 +334,13 @@ mask-image:linear-gradient(to bottom,transparent 0%,transparent 9%,#000 36%,#000
 -webkit-mask-image:linear-gradient(to bottom,transparent 0%,transparent 9%,#000 36%,#000 54%,transparent 90%,transparent 100%),linear-gradient(to right,transparent 0%,#000 6%,#000 94%,transparent 100%);
 mask-image:linear-gradient(to bottom,transparent 0%,transparent 9%,#000 36%,#000 54%,transparent 90%,transparent 100%),linear-gradient(to right,transparent 0%,#000 6%,#000 94%,transparent 100%)}}
 </style>
+<style id="hero-youtube-background">
+.hero-cinematic-draft .hero-film .hero-youtube-stage{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.16;filter:saturate(.82)}
+.hero-youtube-stage iframe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--hero-video-width,160vw);height:var(--hero-video-height,90vw);border:0;pointer-events:none;background:#0c0c0c;opacity:0;transition:opacity .3s}
+.hero-youtube-stage.is-playing iframe{opacity:1}
+@media(max-width:680px){.hero-cinematic-draft .hero-film .hero-youtube-stage{opacity:.14}}
+@media(prefers-reduced-motion:reduce){.hero-cinematic-draft .hero-film .hero-youtube-stage{display:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -344,8 +351,7 @@ mask-image:linear-gradient(to bottom,transparent 0%,transparent 9%,#000 36%,#000
 <main>
 
 <section class="intro-headline hero-cinematic-draft" aria-labelledby="intro-title">
-  <div class="hero-film" aria-hidden="true"><video id="heroBackgroundReel" muted loop playsinline preload="none" data-hero-src="https://portfolio-media.cappachinu.workers.dev/original/hero-showreel-light.mp4"></video></div>
-  <script>(()=>{const v=document.getElementById("heroBackgroundReel");if(!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches){v.muted=true;v.preload="auto";v.src=v.dataset.heroSrc;v.play().catch(()=>{})}})();</script>
+  <div class="hero-film" aria-hidden="true"><div class="hero-youtube-stage"><iframe id="heroBackgroundReel" title="Showreel background" tabindex="-1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" data-youtube-id="i35UY8th38o"></iframe></div></div>
   <h1 id="intro-title">Good stories aren't made by <span>following templates.</span></h1>
   <p class="intro-subtitle"><span class="intro-subtitle-desktop">Creative direction and video editing for brands that think differently.</span><span class="intro-subtitle-mobile">Creative direction and video editing<br>for brands that think differently.</span></p>
 <div class="hero-actions"><a id="viewShowreel" href="https://www.youtube.com/watch?v=i35UY8th38o" target="_blank" rel="noopener noreferrer">View showreel <span aria-hidden="true">&#8599;</span></a><a id="viewResults" href="#organic-results">View results <span aria-hidden="true">&#8595;</span></a></div>
@@ -1246,7 +1252,13 @@ mask-image:linear-gradient(to bottom,transparent 0%,transparent 9%,#000 36%,#000
 </script>
 <script id="cinematic-hero-actions">
 (()=>{const bg=document.getElementById('heroBackgroundReel'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let heroVisible=false;const playback=()=>{if(!bg)return;if(reduce.matches||document.hidden||!heroVisible){bg.pause();return}bg.muted=true;if(!bg.getAttribute('src')){bg.preload="auto";bg.src=bg.dataset.heroSrc}bg.play().catch(()=>{})};const heroObserver=new IntersectionObserver(entries=>{heroVisible=entries.some(e=>e.isIntersecting);playback()},{threshold:.05});const beginHero=()=>heroObserver.observe(bg.closest('.hero-cinematic-draft'));requestAnimationFrame(()=>requestAnimationFrame(beginHero));reduce.addEventListener('change',playback);document.addEventListener('visibilitychange',playback);
+const stage=bg?.parentElement,film=stage?.parentElement;let player,visible=false,loaded=false,ready=false;
+function fit(){if(!film)return;const r=film.getBoundingClientRect();const w=Math.ceil(Math.max(r.width,r.height*16/9)*1.12);stage.style.setProperty('--hero-video-width',w+'px');stage.style.setProperty('--hero-video-height',Math.ceil(w*9/16)+'px')}
+function shouldPlay(){return visible&&!document.hidden&&!reduce.matches}
+function connect(){if(player||!loaded||!window.YT?.Player)return;try{player=new YT.Player(bg.id,{events:{onReady(e){ready=true;e.target.mute();sync()},onStateChange(e){if(e.data===YT.PlayerState.PLAYING){stage.classList.add('is-playing');if(!shouldPlay())e.target.pauseVideo()}else if(e.data===YT.PlayerState.ENDED&&shouldPlay()){e.target.seekTo(0,true);e.target.playVideo()}},onError(){stage.classList.remove('is-playing')}}})}catch(e){}}
+function sync(){if(!bg)return;if(shouldPlay()){if(!loaded){fit();loaded=true;const id=bg.dataset.youtubeId;const q=new URLSearchParams({autoplay:'1',mute:'1',loop:'1',playlist:id,controls:'0',playsinline:'1',disablekb:'1',fs:'0',rel:'0',iv_load_policy:'3',enablejsapi:'1',origin:location.origin});bg.src='https://www.youtube.com/embed/'+id+'?'+q;connect()}else if(ready){player.mute();player.playVideo()}else connect()}else if(ready){player.pauseVideo()}}
+const previousReady=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{if(typeof previousReady==='function')previousReady();connect()};
+if(bg){fit();if('ResizeObserver'in window)new ResizeObserver(fit).observe(film);else addEventListener('resize',fit);const observe=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);sync()},{threshold:.05});observe.observe(bg.closest('.hero-cinematic-draft'));bg.addEventListener('load',connect);reduce.addEventListener('change',sync);document.addEventListener('visibilitychange',sync)}
 document.addEventListener('click',e=>{if(!e.target.closest('#viewResults'))return;e.preventDefault();e.stopImmediatePropagation();const url=new URL(location.href);url.hash='organic-results';history.replaceState(null,'',url.href);requestAnimationFrame(()=>{const target=document.getElementById('organic-results');window.scrollTo({top:window.scrollY+target.getBoundingClientRect().top-24,behavior:reduce.matches?'instant':'smooth'})})},true);
 })();</script>
 </body>
