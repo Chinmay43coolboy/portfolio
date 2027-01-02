@@ -1221,18 +1221,20 @@ mask-image:linear-gradient(to bottom,transparent 0%,transparent 9%,#000 36%,#000
     pending=false;
     for(let i=0;i<layers.length;i++){
       const layer=layers[i],card=layer.firstElementChild;
-      let overlap=0;
+      let progress=0;
       if(sticky.matches&&i<layers.length-1){
         const rect=layer.getBoundingClientRect();
-        // Detect actual overlap, irrespective of card height and screen size.
+        const begin=Math.min(rect.height*.65,innerHeight*.65);
+        const finish=Math.min(rect.height*.28,innerHeight*.28);
+        // Fade only as the incoming card gets well into the old card,
+        // so the outgoing content stays readable while scrolling toward it.
         for(let j=i+1;j<layers.length;j++){
           const next=layers[j].getBoundingClientRect();
-          overlap=Math.max(overlap,Math.max(0,Math.min(rect.bottom,next.bottom)-Math.max(rect.top,next.top)));
+          if(next.top>=rect.bottom||next.bottom<=rect.top)continue;
+          const gap=Math.max(0,next.top-rect.top);
+          progress=Math.max(progress,clamp((begin-gap)/Math.max(1,begin-finish)));
         }
       }
-      // Once the next card begins covering this card, smoothly fade the outgoing
-      // card instead of exposing its heading, statistics or media behind it.
-      const progress=clamp(overlap/72);
       card.style.setProperty('--stack-opacity',String(1-progress));
       card.style.setProperty('--stack-scale',String(1-.025*progress));
       layer.dataset.stackCovered=String(progress>=1);
