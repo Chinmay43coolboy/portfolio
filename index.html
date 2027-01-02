@@ -1076,8 +1076,8 @@ mask-image:linear-gradient(to bottom,transparent 0%,transparent 9%,#000 36%,#000
      All four muted loops play together while the section is visible.
      --------------------------------------------------------------- */
   var FEATURED_PREVIEWS = {
-    "saas-featured-original.mp4": (window.portfolioMediaOrigin || "https://portfolio-media.cappachinu.workers.dev") + "/preview/onpoint-preview-hd.mp4",
-    "featured-02-latest.mp4": "https://portfolio-media.cappachinu.workers.dev/original/milad-preview-1080.mp4",
+    "saas-featured-original.mp4": (window.portfolioMediaOrigin || "https://portfolio-media.cappachinu.workers.dev") + "/original/onpoint-faststart.mp4",
+    "featured-02-latest.mp4": "https://portfolio-media.cappachinu.workers.dev/original/milad-faststart.mp4",
     "bagul-edit.mp4": "featured-previews/bagul.mp4",
     "kaam-25-visualizer.mp4": "featured-previews/kaam-25.mp4"
   };
@@ -1090,6 +1090,7 @@ mask-image:linear-gradient(to bottom,transparent 0%,transparent 9%,#000 36%,#000
     var shouldPlay = st.loaded && st.visible && !previewsSuspended &&
       overlay.hidden && !document.hidden && !reducedMotion.matches;
     if (shouldPlay) {
+      v.preload = "auto";
       v.muted = true;
       var p = null;
       try { p = v.play(); } catch (e) {}
@@ -1139,12 +1140,12 @@ mask-image:linear-gradient(to bottom,transparent 0%,transparent 9%,#000 36%,#000
         var st = previewStates.find(function (s) { return s.v === entry.target; });
         if (st && !st.loaded) {
           st.loaded = true;
-          st.v.preload = "auto";
+          st.v.preload = "metadata";
           st.v.src = st.src;
           syncPreview(st);
         }
       });
-    }, { rootMargin: "180px 0px 180px 0px", threshold: 0 });
+    }, { rootMargin: "650px 0px 650px 0px", threshold: 0 });
     var visibleObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var st = previewStates.find(function (s) { return s.v === entry.target; });
