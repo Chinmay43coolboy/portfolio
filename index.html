@@ -322,6 +322,18 @@ body hr { display: none !important; }
   .case-studies .case-layer:nth-child(5){--mobile-stack-top:44px;--stack-z:5}
 }
 </style>
+<style id="hero-centered-edge-feather">
+/* Keep hero centered within the same grid as the header and let the film bleed symmetrically. */
+.intro-headline.hero-cinematic-draft{width:100%!important;max-width:none!important;margin-inline:auto!important;box-sizing:border-box}
+.hero-cinematic-draft .hero-film{left:50%;right:auto;width:100vw;max-width:none;transform:translateX(-50%);
+-webkit-mask-image:linear-gradient(to bottom,transparent 0%,transparent 9%,#000 36%,#000 54%,transparent 90%,transparent 100%),linear-gradient(to right,transparent 0%,#000 12%,#000 88%,transparent 100%);
+mask-image:linear-gradient(to bottom,transparent 0%,transparent 9%,#000 36%,#000 54%,transparent 90%,transparent 100%),linear-gradient(to right,transparent 0%,#000 12%,#000 88%,transparent 100%);
+-webkit-mask-composite:source-in;mask-composite:intersect}
+.hero-cinematic-draft .hero-film video{object-position:50% 50%;transform:scale(1.035);transform-origin:center}
+@media(max-width:680px){.hero-cinematic-draft .hero-film{
+-webkit-mask-image:linear-gradient(to bottom,transparent 0%,transparent 9%,#000 36%,#000 54%,transparent 90%,transparent 100%),linear-gradient(to right,transparent 0%,#000 6%,#000 94%,transparent 100%);
+mask-image:linear-gradient(to bottom,transparent 0%,transparent 9%,#000 36%,#000 54%,transparent 90%,transparent 100%),linear-gradient(to right,transparent 0%,#000 6%,#000 94%,transparent 100%)}}
+</style>
 </head>
 <body>
 <div class="wrap">
