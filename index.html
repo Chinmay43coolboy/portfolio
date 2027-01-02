@@ -344,7 +344,8 @@ mask-image:linear-gradient(to bottom,transparent 0%,transparent 9%,#000 36%,#000
 <main>
 
 <section class="intro-headline hero-cinematic-draft" aria-labelledby="intro-title">
-  <div class="hero-film" aria-hidden="true"><video id="heroBackgroundReel" muted loop playsinline preload="none" data-hero-src="https://portfolio-media.cappachinu.workers.dev/original/hero-showreel.mp4"></video></div>
+  <div class="hero-film" aria-hidden="true"><video id="heroBackgroundReel" muted loop playsinline preload="none" data-hero-src="https://portfolio-media.cappachinu.workers.dev/original/hero-showreel-light.mp4"></video></div>
+  <script>(()=>{const v=document.getElementById("heroBackgroundReel");if(!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches){v.muted=true;v.preload="auto";v.src=v.dataset.heroSrc;v.play().catch(()=>{})}})();</script>
   <h1 id="intro-title">Good stories aren't made by <span>following templates.</span></h1>
   <p class="intro-subtitle"><span class="intro-subtitle-desktop">Creative direction and video editing for brands that think differently.</span><span class="intro-subtitle-mobile">Creative direction and video editing<br>for brands that think differently.</span></p>
 <div class="hero-actions"><a id="viewShowreel" href="https://www.youtube.com/watch?v=i35UY8th38o" target="_blank" rel="noopener noreferrer">View showreel <span aria-hidden="true">&#8599;</span></a><a id="viewResults" href="#organic-results">View results <span aria-hidden="true">&#8595;</span></a></div>
@@ -608,10 +609,10 @@ mask-image:linear-gradient(to bottom,transparent 0%,transparent 9%,#000 36%,#000
 </div>
 
 <script src="cloud-videos.js?v=varsha-testimonial"></script>
-<script src="portfolio.js?v=folder-named-films"></script>
+<script src="portfolio.js?v=fast-hover-jan2"></script>
 <script src="categories.js?v=tseries-click-only"></script>
 <script src="youtube-fit.js?v=3"></script>
-<script src="https://www.youtube.com/iframe_api"></script>
+<script async src="https://www.youtube.com/iframe_api"></script>
 <script src="youtube-status.js"></script>
 <script src="timeline.js?v=p1"></script>
 <script src="media-hover.js"></script>
@@ -1245,7 +1246,7 @@ mask-image:linear-gradient(to bottom,transparent 0%,transparent 9%,#000 36%,#000
 </script>
 <script id="cinematic-hero-actions">
 (()=>{const bg=document.getElementById('heroBackgroundReel'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let heroVisible=false;const playback=()=>{if(!bg)return;if(reduce.matches||document.hidden||!heroVisible){bg.pause();return}bg.muted=true;if(!bg.getAttribute('src'))bg.src=bg.dataset.heroSrc;bg.play().catch(()=>{})};const heroObserver=new IntersectionObserver(entries=>{heroVisible=entries.some(e=>e.isIntersecting);playback()},{threshold:.05});const beginHero=()=>heroObserver.observe(bg.closest('.hero-cinematic-draft'));requestAnimationFrame(()=>requestAnimationFrame(beginHero));reduce.addEventListener('change',playback);document.addEventListener('visibilitychange',playback);
+let heroVisible=false;const playback=()=>{if(!bg)return;if(reduce.matches||document.hidden||!heroVisible){bg.pause();return}bg.muted=true;if(!bg.getAttribute('src')){bg.preload="auto";bg.src=bg.dataset.heroSrc}bg.play().catch(()=>{})};const heroObserver=new IntersectionObserver(entries=>{heroVisible=entries.some(e=>e.isIntersecting);playback()},{threshold:.05});const beginHero=()=>heroObserver.observe(bg.closest('.hero-cinematic-draft'));requestAnimationFrame(()=>requestAnimationFrame(beginHero));reduce.addEventListener('change',playback);document.addEventListener('visibilitychange',playback);
 document.addEventListener('click',e=>{if(!e.target.closest('#viewResults'))return;e.preventDefault();e.stopImmediatePropagation();const url=new URL(location.href);url.hash='organic-results';history.replaceState(null,'',url.href);requestAnimationFrame(()=>{const target=document.getElementById('organic-results');window.scrollTo({top:window.scrollY+target.getBoundingClientRect().top-24,behavior:reduce.matches?'instant':'smooth'})})},true);
 })();</script>
 </body>
