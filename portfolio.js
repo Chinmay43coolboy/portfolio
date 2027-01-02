@@ -77,16 +77,28 @@ document.addEventListener('click',e=>{let b=e.target.closest('[data-project]');i
 document.querySelector('.close').onclick=()=>modal.close();modal.addEventListener('close',()=>{if(modal.open)return;body.innerHTML='';returnFocus?.focus()});modal.addEventListener('click',e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 
 
+// Keep a bounded set of tiny local hover clips warm; never fetch the full video on hover.
+const warmClips=new Map();
 function loadPreview(video){
+ const source=video.dataset.preview.split('#')[0];
  if(!video.hasAttribute('src')){
-  video.preload='metadata';
-  if(video.closest('#shorts'))document.querySelectorAll('#shorts video[data-preview][src]').forEach(other=>{
-   if(other!==video){other.pause();other.removeAttribute('src');other.load()}
-  });
-  video.src='clips/'+video.dataset.preview.split('#')[0].split('/').pop();
+  video.preload='auto';
+  video.src='clips/'+source.split('/').pop();
+  video.addEventListener('error',function fallback(){
+   const alternate=window.portfolioR2?.[source]||window.portfolioCloud?.[source];
+   if(alternate&&video.hasAttribute('src')&&!video.src.includes(alternate)){
+    video.src=alternate;
+    if(video.closest('.short-cover')===hoveredShort)video.play().catch(()=>{});
+   }
+  },{once:true});
+ }
+ warmClips.delete(video);warmClips.set(video,Date.now());
+ while(warmClips.size>4){
+  const victim=[...warmClips.keys()].find(v=>v!==video&&v.paused);
+  if(!victim)break;
+  warmClips.delete(victim);victim.removeAttribute('src');victim.load();
  }
 }
-
 for(const event of ['playing','pause','ended','error','emptied']){
  document.addEventListener(event,e=>{
   if(e.target instanceof HTMLVideoElement && e.target.dataset.preview)
@@ -105,10 +117,18 @@ function previewCard(card){
 }
 const visibleObserver=new IntersectionObserver(entries=>{
  for(const {target,isIntersecting} of entries){
-  if(isIntersecting)continue;
-  const video=target.querySelector('video');if(video){video.pause();if(video.hasAttribute('src')){video.removeAttribute('src');video.load();}}
+  const video=target.querySelector('video[data-preview]');
+  if(!video)continue;
+  if(!isIntersecting){video.pause();continue;}
+  // Warm at most the first three currently visible cards, after layout settles.
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches||navigator.connection?.saveData)continue;
+  setTimeout(()=>{
+   if(document.hidden||hoveredShort)return;
+   const r=target.getBoundingClientRect(), host=strip.getBoundingClientRect();
+   if(r.right>Math.max(0,host.left)&&r.left<Math.min(innerWidth,host.right)&&r.bottom>0&&r.top<innerHeight&&warmClips.size<3)loadPreview(video);
+  },150);
  }
-});
+},{threshold:.15});
 for(const card of document.querySelectorAll('#shorts [data-project],#featured [data-project]')){
  const clip=card.querySelector('video');
  if(!clip)continue;
@@ -126,7 +146,7 @@ let hoveredShort;
 let previewTimer;
 function stopShortPreview() {
   clearTimeout(previewTimer);
-  const video = hoveredShort?.querySelector('video'); if (video) { video.pause(); if(video.hasAttribute('src')){video.removeAttribute('src');video.load();} }
+  const video = hoveredShort?.querySelector('video'); if (video) video.pause();
   hoveredShort = null;
 }
 strip.addEventListener('pointerover', event => {
@@ -134,9 +154,7 @@ strip.addEventListener('pointerover', event => {
   if (event.pointerType !== 'mouse' || event.buttons || !card || card === hoveredShort) return;
   stopShortPreview();
   hoveredShort = card;
-  previewTimer = setTimeout(() => {
-    if (card.matches(':hover')) previewCard(card);
-  }, 180);
+  previewCard(card);
 });
 strip.addEventListener('pointerout', event => {
   if (hoveredShort && !hoveredShort.contains(event.relatedTarget)) stopShortPreview();
@@ -144,6 +162,8 @@ strip.addEventListener('pointerout', event => {
 strip.addEventListener('pointerdown', stopShortPreview);
 strip.addEventListener('click', stopShortPreview);
 window.addEventListener('blur', stopShortPreview);
+strip.addEventListener('focusin', e=>{const card=e.target.closest('.short-cover');if(card){stopShortPreview();hoveredShort=card;previewCard(card)}});
+strip.addEventListener('focusout',e=>{if(hoveredShort&&!hoveredShort.contains(e.relatedTarget))stopShortPreview()});
 
 let scrollTarget=0, scrollFrame=0, scrollTime=0;
 function smoothStripScroll(time) {
